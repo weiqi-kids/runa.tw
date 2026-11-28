@@ -51,7 +51,7 @@ sources:
     publisher: 衛生福利部 台灣 e 院
     accessedAt: 2026-10-06
 publishedAt: 2026-10-06
-updatedAt: 2026-11-05
+updatedAt: 2026-11-29
 ---
 
 ## 淡斑藥膏有哪幾種
