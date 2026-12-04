@@ -99,7 +99,8 @@ const current = Astro.url.pathname;
         <script async is:inline src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
         <script is:inline define:vars={{ GA_ID }}>
           window.dataLayer = window.dataLayer || [];
-          function gtag(){ dataLayer.push(arguments); }
+          // define:vars 會把這段包進函式，gtag 要明確掛到 window，產品頁的 buy_click 才送得出去
+          window.gtag = function gtag(){ dataLayer.push(arguments); };
           gtag('js', new Date());
           gtag('config', GA_ID);
         </script>
