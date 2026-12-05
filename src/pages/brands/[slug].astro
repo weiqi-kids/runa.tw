@@ -20,7 +20,7 @@ const jsonLd = [{
 // 品牌頁本身沒有查證內容，只有在旗下有已發布產品時才收錄
 const draft = (await all('products')).filter((p) => p.data.brand.id === brand.id).every((p) => p.data.status !== 'published');
 ---
-<Base title={`${d.name} 品牌`} description={d.summary} draft={draft} jsonLd={jsonLd}
+<Base title={`${d.name} 是什麼品牌？背景與產品線`} description={d.summary} draft={draft} jsonLd={jsonLd}
   crumbs={[{ name: '品牌', path: '/categories/' }, { name: d.name, path: path.brand(brand.id) }]}>
   <article class="shell">
     <header class="page-hd">
