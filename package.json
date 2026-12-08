@@ -21,8 +21,8 @@
     "orders": "node scripts/ichannels.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.3.5"
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14"
   },
   "packageManager": "pnpm@10.32.1"
 }
