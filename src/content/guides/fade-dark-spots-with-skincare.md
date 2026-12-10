@@ -66,7 +66,7 @@ sources:
     publisher: BFFECT 官網
     accessedAt: 2026-10-06
 publishedAt: 2026-10-03
-updatedAt: 2026-10-27
+updatedAt: 2026-12-11
 ---
 
 ## 問題是什麼
