@@ -8,6 +8,8 @@ products: [bffect-tranexamic-acid-2-whitening-serum]
 faq:
   - q: 淡斑精華什麼時候擦？早上還是晚上？
     a: 早晚都可以。BFFECT 修修瓶、寶拉珍選 3% 傳明酸的官網都寫早晚可用。白天擦的話，最後一定要擦防曬；食藥署也說維他命 C 白天可以擦，擦在防曬之前還能增強防曬效果。
+  - q: 淡斑精華一天要擦幾次？
+    a: 照產品標示。BFFECT 修修瓶、寶拉珍選 3% 傳明酸的官網都寫早晚可用，也就是一天最多兩次；外用傳明酸的研究多半也是一天擦兩次。
   - q: 淡斑精華可以天天用嗎？
     a: 可以，而且建議規律天天擦才看得出效果。BFFECT 修修瓶、寶拉珍選 3% 傳明酸的官網都寫早晚可用；外用傳明酸要用到 8–12 週才看得出變淡，中途斷用會拖長判斷時間，停用後也可能復發。
   - q: 淡斑精華要擦多久才有效？
@@ -57,8 +59,12 @@ sources:
     url: https://epaper.ntuh.gov.tw/health/201507/project_1.html
     publisher: 臺大醫院皮膚部 廖怡華主治醫師
     accessedAt: 2026-10-06
+  - title: 'Tranexamic acid as a therapeutic option for melasma management: meta-analysis and systematic review of randomized controlled trials'
+    url: https://pubmed.ncbi.nlm.nih.gov/38843906/
+    publisher: The Journal of Dermatological Treatment（2024）
+    accessedAt: 2026-10-03
 publishedAt: 2026-10-06
-updatedAt: 2026-10-20
+updatedAt: 2026-12-22
 ---
 
 ## 先確定：你的斑擦得掉嗎
@@ -74,9 +80,10 @@ updatedAt: 2026-10-20
 
 分不出來就先給皮膚科看。斑的種類怎麼分，見[臉上的斑，擦保養品淡得掉嗎？](/guides/fade-dark-spots-with-skincare/)。
 
-## 什麼時候擦
+## 什麼時候擦、一天擦幾次、可以天天用嗎
 
 - **早晚都可以**：BFFECT 修修瓶、寶拉珍選 3% 傳明酸的官網都寫早晚可用。〔7,8〕
+- **一天一到兩次，天天擦**：外用傳明酸的研究多半一天擦兩次、連續做 12 週；斷斷續續擦，會更難判斷有沒有效。擦了刺痛泛紅就先停。〔1,10〕
 - **白天最後一步是防曬**：食藥署的說法是防曬做不好，擦什麼美白都白費。皮膚科醫師也提醒，維他命 C 有抗氧化功能，但不能取代防曬。〔2,4〕
 - **精華擦在防曬之前**：食藥署邀請的皮膚科醫師說，維他命 C 擦在防曬之前還能增強防曬效果。其他步驟的先後，照產品說明。〔3〕
 
@@ -109,4 +116,4 @@ updatedAt: 2026-10-20
 
 ## 月奈怎麼看
 
-淡斑精華最常見的失敗，不是產品不好，而是斑選錯、太早放棄、或防曬沒做好。月奈正在用 [BFFECT 修修瓶](/products/bffect-tranexamic-acid-2-whitening-serum/)照這套方法做 8 週實驗：早晚擦、只留保濕和防曬、第 28 天和第 56 天各檢查一次，紀錄在[研究筆記](/lab/)。成分怎麼選，見[傳明酸、熊果素、維他命 C 差在哪？](/guides/tranexamic-arbutin-vitamin-c/)。
+淡斑精華最常見的失敗，不是產品不好，而是斑選錯、太早放棄、或防曬沒做好。月奈正在用 [BFFECT 修修瓶](/products/bffect-tranexamic-acid-2-whitening-serum/)照這套方法做 8 週實驗：早晚擦、只留保濕和防曬、第 28 天和第 56 天各檢查一次，紀錄在[研究筆記](/lab/)。還在挑哪一瓶，三款的成分、價格和併用限制整理在[淡斑精華比較](/comparisons/dark-spot-serums-tranexamic-niacinamide/)。成分怎麼選，見[傳明酸、熊果素、維他命 C 差在哪？](/guides/tranexamic-arbutin-vitamin-c/)。
