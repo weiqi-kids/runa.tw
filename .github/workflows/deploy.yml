@@ -52,6 +52,10 @@ jobs:
       - name: 檢查 sitemap 不含 noindex 頁
         run: node scripts/check-sitemap-noindex.mjs dist
 
+      # 大量加頁分批開放收錄（站主 2026-12-22）：規則在 scripts/page-gate.mjs 檔頭，設定在 page-gate.json
+      - name: 大量加頁分批開放收錄
+        run: node scripts/page-gate.mjs dist --site https://runa.tw
+
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
