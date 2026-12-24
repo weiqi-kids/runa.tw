@@ -19,7 +19,7 @@ const d = product.data;
       <h3 class="pcard-name">{d.name}</h3>
       <p class="pcard-verdict">{d.verdict}</p>
       {isTesting(product) && latestLog(d.log) && <p class="a-log-latest">最新筆記 {ymd(latestLog(d.log)!.date)}：<b>{latestLog(d.log)!.title}</b></p>}
-      {d.price && <p class="pcard-price">{twd(d.price.amount)} <span class="muted">（{d.price.asOf.toISOString().slice(0, 10)} 官網）</span></p>}
+      {d.price && <p class="pcard-price">{twd(d.price.amount)} <span class="muted">（{d.price.asOf.toISOString().slice(0, 10)} {d.endedAt ? '活動價，已下架' : '官網'}）</span></p>}
     </div>
   </a>
 </article>

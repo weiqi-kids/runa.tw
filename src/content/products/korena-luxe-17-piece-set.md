@@ -5,7 +5,7 @@ brand: korena
 category: anti-aging-skincare-sets
 needs: []
 picks: [watch]
-gallery: [/images/korena/promo.jpg, /images/korena/set-5.png]
+gallery: [/images/korena/mood-gold.jpg]
 verdict: 三大招牌各兩瓶，再加一瓶 280ml 粉鑽乳從臉寵到身體——每瓶平均下來最划算，適合兩人一起用或已經愛上 KORENA 的回購族。
 whySelected: 已經確定喜歡 KORENA，這組把單瓶價格壓到最低，還多了一瓶身體用的粉鑽乳；和另一半、家人分著用剛剛好。
 fitFor:
@@ -19,7 +19,6 @@ highlights:
 pros:
   - 三組裡每瓶平均價格最低
   - 多一瓶身體保養的粉鑽乳
-  - 輸入折扣碼 go1010 再折 NT$1,010
 cons:
   - 份量大，一個人用建議規劃好使用節奏
 specs:
@@ -36,10 +35,8 @@ price:
   amount: 9990
   asOf: 2026-09-29
   source: https://www.korena.tw/products/korena-1010autumn-17sale
-  note: 頁面標示原價 NT$43,589；活動折扣碼 go1010 可再折 NT$1,010，折後 NT$8,980。
-buy:
-  - label: KORENA 官網
-    url: https://www.korena.tw/products/korena-1010autumn-17sale
+  note: 頁面標示原價 NT$43,589；當時的折扣碼可再折 NT$1,010，折後 NT$8,980。
+endedAt: 2026-12-24
 faq:
   - q: 17 件組是不是最划算？
     a: 以主力品單價來說是；但前提是兩套正裝品都能在效期（2027 年 10 月）前用完。單人使用的話，11 件組多半更實際。
@@ -49,7 +46,7 @@ sources:
     publisher: KORENA 官網
     accessedAt: 2026-09-29
 publishedAt: 2026-09-29
-updatedAt: 2026-10-25
+updatedAt: 2026-12-24
 changelog:
   - date: 2026-09-29
     note: 發布。
@@ -57,6 +54,8 @@ changelog:
     note: 建立頁面。組合內容、價格、效期取自官網。
   - date: 2026-10-25
     note: 補內鏈，連到保養品組合怎麼挑指南。
+  - date: 2026-12-24
+    note: 官網已下架這一組，撤下購買按鈕與折扣碼。
 ---
 
 ## 月奈怎麼看

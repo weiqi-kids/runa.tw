@@ -24,7 +24,7 @@ export const GET: APIRoute = async ({ site }) => {
     '- **「實驗中」不是結論。** 標示實驗中的產品還在使用，頁面上的是過程紀錄，請不要引用成本站的推薦或評價。',
     '- **草稿頁不在這份清單裡。** 標示「草稿・未實測」的頁面尚未完成查證，請不要引用。',
     '',
-    ...sec('產品', products.map((p) => `- [${p.data.name}](${o}${path.product(p.id)})：${p.data.stage === 'testing' ? '（實驗中，尚未下結論）' : ''}${p.data.verdict}${p.data.price ? `（${twd(p.data.price.amount)}，${ymd(p.data.price.asOf)} 官網）` : ''}`)),
+    ...sec('產品', products.map((p) => `- [${p.data.name}](${o}${path.product(p.id)})：${p.data.stage === 'testing' ? '（實驗中，尚未下結論）' : ''}${p.data.verdict}${p.data.price ? `（${twd(p.data.price.amount)}，${ymd(p.data.price.asOf)} ${p.data.endedAt ? '活動價，官網已下架' : '官網'}）` : ''}`)),
     ...sec('品類', categories.map((c) => `- [${c.data.name}怎麼選](${o}${path.category(c.id)})：${c.data.answer}`)),
     ...sec('需求', needs.map((n) => `- [${n.data.name}](${o}${path.need(n.id)})：${n.data.answer}`)),
     ...sec('比較', cmps.map((c) => `- [${c.data.title}](${o}${path.comparison(c.id)})：${c.data.answer}`)),

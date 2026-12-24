@@ -1,4 +1,4 @@
-// 首頁與產品頁共用的展示資料：產品（依價格排序）、「我適合哪一組」、社群帳號、活動折扣碼。
+// 首頁與產品頁共用的展示資料：產品（依價格排序）、「我適合哪一組」、社群帳號。
 import { getEntry, getEntries } from 'astro:content';
 import { all, listed, published } from './site';
 
@@ -21,6 +21,3 @@ export const SOCIAL: { label: string; url: string | null }[] = [
   { label: 'Threads', url: null },
   { label: 'LINE 官方帳號', url: null },
 ];
-
-// 活動折扣碼：官網頁面公開的碼，不是本站專屬碼
-export const COUPON = { code: 'go1010', off: 1010, note: 'KORENA 1010 秋日奢養活動' };

@@ -4,9 +4,9 @@ name: KORENA 魚子初見 5 入組
 brand: korena
 category: anti-aging-skincare-sets
 needs: [first-try-skincare]
-picks: [latest, monthly]
-image: /images/korena/set-5.png
-gallery: [/images/korena/promo.jpg, /images/korena/mood-gold.jpg]
+picks: []
+image: /images/korena/mood-gold.jpg
+gallery: [/images/korena/promo.jpg]
 verdict: 四千出頭，就能把 KORENA 招牌魚子精華和煥顏露一起帶回家——第一次認識這個品牌，最沒負擔的一組。
 whySelected: 想試頂奢保養又怕踩雷？這組只放品牌最具代表性的兩瓶正裝，再送手鏡與面膜體驗組，用最小的份量確認它適不適合你。
 fitFor:
@@ -22,7 +22,6 @@ highlights:
 pros:
   - 三組裡入手門檻最低
   - 兩瓶都是正裝，不是試用包
-  - 輸入折扣碼 go1010 再折 NT$1,010
 cons:
   - 不含小藍鑽晚霜，想要完整早晚流程要選 11 件組
 specs:
@@ -35,15 +34,13 @@ price:
   amount: 4380
   asOf: 2026-09-29
   source: https://www.korena.tw/products/korena-1010autumn-5sale
-  note: 頁面標示原價 NT$13,419；活動折扣碼 go1010 可再折 NT$1,010，折後 NT$3,370。
-buy:
-  - label: KORENA 官網
-    url: https://www.korena.tw/products/korena-1010autumn-5sale
+  note: 頁面標示原價 NT$13,419；當時的折扣碼可再折 NT$1,010，折後 NT$3,370。
+endedAt: 2026-12-24
 faq:
   - q: 魚子初見 5 入組有包含小藍鑽晚霜嗎？
     a: 沒有。5 入組是魚子精華 50ml、煥顏露 120ml、品牌手鏡、面膜體驗組 ×2；想要晚霜，選 11 件組或 17 件組。
-  - q: 用折扣碼之後多少錢？
-    a: 2026-09-29 官網售價 NT$4,380，輸入 go1010 現折 NT$1,010，為 NT$3,370。活動價會變動，以官網結帳頁為準。
+  - q: 魚子初見 5 入組現在還買得到嗎？
+    a: 買不到了。這是 KORENA 2026 年秋季活動的組合，2026-12-24 查官網，商品頁已下架。活動期間（2026-09-29 查）售價 NT$4,380。
   - q: 效期到什麼時候？
     a: 官網規格說明：魚子金萃精華效期至 2027/10/30，煥顏露至 2027/10/23。
 sources:
@@ -52,7 +49,7 @@ sources:
     publisher: KORENA 官網
     accessedAt: 2026-09-29
 publishedAt: 2026-09-29
-updatedAt: 2026-10-25
+updatedAt: 2026-12-24
 changelog:
   - date: 2026-09-29
     note: 發布。
@@ -60,6 +57,8 @@ changelog:
     note: 建立頁面。組合內容、價格、效期取自官網。
   - date: 2026-10-25
     note: 補內鏈，連到保養品組合怎麼挑指南。
+  - date: 2026-12-24
+    note: 官網已下架這一組，撤下購買按鈕與折扣碼。
 ---
 
 ## 月奈怎麼看

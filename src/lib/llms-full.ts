@@ -37,6 +37,7 @@ export const GET: APIRoute = async ({ site }) => {
       ...opt('缺點', d.cons.map((c) => (c.kind ? `［${CON_KINDS[c.kind]}］` : '') + c.text)),
       ...(d.log.length ? ['', '實驗筆記：', ...[...d.log].sort((a, b) => +a.date - +b.date).map((e) => `- ${ymd(e.date)}［${LOG_KINDS[e.kind]}］${e.title}：${e.note}${e.refs.length ? `（資料：${e.refs.map((r) => r.url).join('、')}）` : ''}`)] : []),
       ...(d.price ? [`價格：${twd(d.price.amount)}（${ymd(d.price.asOf)} 查閱，${d.price.source}）`] : []),
+      ...(d.endedAt ? [`販售狀態：${ymd(d.endedAt)} 查官網已下架，買不到了`] : []),
       ...faqBlock(d.faq),
       '', p.body?.trim() ?? '',
       ...citeBlock(d.sources),

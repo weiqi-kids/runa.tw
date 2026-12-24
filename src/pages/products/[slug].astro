@@ -5,7 +5,7 @@ import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import Share from '../../components/Share.astro';
-import { showcase, COUPON } from '../../lib/showcase';
+import { showcase } from '../../lib/showcase';
 import { outbound } from '../../lib/affiliate';
 import { all, listed, path, twd, ymd, isDraft, citationLd, MEDIA_LABEL } from '../../lib/site';
 import { PICKS, CON_KINDS, STAGES, LOG_KINDS } from '../../content.config';
@@ -47,7 +47,7 @@ const jsonLd: object[] = [
     brand: { '@type': 'Brand', name: brand.data.name },
     category: category.data.name,
     ...(d.image ? { image: new URL(d.image, `${site}/`).toString() } : {}),
-    ...(d.price ? {
+    ...(d.price && !d.endedAt ? {
       offers: {
         '@type': 'Offer',
         price: d.price.amount,
@@ -100,8 +100,6 @@ const gallery = d.gallery.length ? [hero, ...d.gallery].slice(0, 3) : [];
 const hasCompare = pickIf.some((p) => p.entry.id === product.id);
 const buy = d.buy[0];
 const go = buy ? outbound(buy.url, brand) : null;
-// 折扣碼只掛在同一檔活動的產品上（以購買連結網址判斷，不另設欄位）
-const coupon = buy?.url.includes('1010autumn') ? COUPON : null;
 
 ---
 <Base
@@ -135,16 +133,8 @@ const coupon = buy?.url.includes('1010autumn') ? COUPON : null;
       <h1>{d.name}</h1>
       <div class={testing ? 'a-say a-say-lab' : 'a-say'}><p>{d.verdict}</p></div>
 
-      {d.price && <p class="a-bigprice">{twd(d.price.amount)}<small><a href={d.price.source} rel="nofollow noopener" target="_blank">{ymd(d.price.asOf)} 官網價</a></small></p>}
-      {coupon && (
-        <div class="a-ticket">
-          <div>
-            <strong>{coupon.note}・結帳輸入折扣碼再折 {twd(coupon.off)}</strong>
-            <code>{coupon.code}</code>
-          </div>
-          <button type="button" data-copy={coupon.code} data-copy-label="複製折扣碼">複製折扣碼</button>
-        </div>
-      )}
+      {d.price && <p class="a-bigprice">{twd(d.price.amount)}<small>{d.endedAt ? `${ymd(d.price.asOf)} 的活動價` : <a href={d.price.source} rel="nofollow noopener" target="_blank">{ymd(d.price.asOf)} 官網價</a>}</small></p>}
+      {d.endedAt && <p><strong>這一組已經買不到了。</strong>{ymd(d.endedAt)} 查 {brand.data.name} 官網，商品頁已下架。以下是當時的內容，留作參考。</p>}
       <div class="a-cta-row">
         {buy && go && <a class="a-btn a-btn-main" href={go.href} target="_blank" rel={go.rel} data-out={product.id} data-brand={brand.id} data-place="hero">{buy.label} ↗</a>}
         {testing && <a class="a-btn a-btn-ghost" href="#lab">看實驗筆記</a>}
@@ -223,7 +213,7 @@ const coupon = buy?.url.includes('1010autumn') ? COUPON : null;
     <section class="a-sec a-band a-band-butter" id="compare">
       <div class="a-shell">
         <header class="a-sec-hd"><h2>跟另外兩組差在哪</h2>{comparisons[0] && <p><a href={path.comparison(comparisons[0].id)}>看完整比較表 →</a></p>}</header>
-        <p>想看另外兩組的組合內容、瓶數和折扣後單價，直接看比較表。</p>
+        <p>想看另外兩組的組合內容、瓶數和平均單價，直接看比較表。</p>
       </div>
     </section>
   )}
@@ -288,7 +278,7 @@ const coupon = buy?.url.includes('1010autumn') ? COUPON : null;
   {d.price && buy && (
     <div class="a-sticky">
       <div class="a-shell">
-        <span><b>{twd(d.price.amount)}</b>{coupon && <>　折扣碼 <code>{coupon.code}</code> 再折 {twd(coupon.off)}</>}</span>
+        <span><b>{twd(d.price.amount)}</b></span>
         <a class="a-btn a-btn-main" href={go!.href} target="_blank" rel={go!.rel} data-out={product.id} data-brand={brand.id} data-place="sticky">去官網 ↗</a>
       </div>
     </div>

@@ -6,7 +6,7 @@ category: anti-aging-skincare-sets
 needs: [first-try-skincare]
 picks: [editor]
 image: /images/korena/promo.jpg
-gallery: [/images/korena/set-5.png, /images/korena/mood-gold.jpg]
+gallery: [/images/korena/mood-gold.jpg]
 verdict: 精華、晚霜、煥顏露一次到齊，早晚完整保養流程最划算的入口——官網標示「最多人買」的一組。
 whySelected: 想要完整的早晚保養，這組是三件招牌全到齊的最小組合；另外附面膜禮盒、10ml 旅行瓶精華和化妝包，送禮也拿得出手。
 fitFor:
@@ -22,7 +22,6 @@ highlights:
 pros:
   - 早晚流程一次到齊
   - 贈品豐富，包裝適合送禮
-  - 輸入折扣碼 go1010 再折 NT$1,010
 cons:
   - 正裝效期至 2027 年 10 月，建議開封後規律使用
 specs:
@@ -39,10 +38,8 @@ price:
   amount: 6580
   asOf: 2026-09-29
   source: https://www.korena.tw/products/korena-1010autumn-11sale
-  note: 頁面標示原價 NT$23,850；活動折扣碼 go1010 可再折 NT$1,010，折後 NT$5,570。
-buy:
-  - label: KORENA 官網
-    url: https://www.korena.tw/products/korena-1010autumn-11sale
+  note: 頁面標示原價 NT$23,850；當時的折扣碼可再折 NT$1,010，折後 NT$5,570。
+endedAt: 2026-12-24
 faq:
   - q: 凍齡經典 11 件組實際有哪些東西？
     a: 魚子精華 50ml、小藍鑽晚霜 50ml、煥顏露 120ml、精美面膜禮盒、10ml 魚子精華、化妝包、品牌手鏡、面膜體驗組 ×2。
@@ -52,7 +49,7 @@ sources:
     publisher: KORENA 官網
     accessedAt: 2026-09-29
 publishedAt: 2026-09-29
-updatedAt: 2026-10-25
+updatedAt: 2026-12-24
 changelog:
   - date: 2026-09-29
     note: 發布。
@@ -60,6 +57,8 @@ changelog:
     note: 建立頁面。組合內容、價格、效期取自官網。
   - date: 2026-10-25
     note: 補內鏈，連到保養品組合怎麼挑指南。
+  - date: 2026-12-24
+    note: 官網已下架這一組，撤下購買按鈕與折扣碼。
 ---
 
 ## 月奈怎麼看

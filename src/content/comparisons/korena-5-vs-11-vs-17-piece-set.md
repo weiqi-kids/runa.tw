@@ -2,11 +2,11 @@
 status: published
 title: KORENA 5 入組、11 件組、17 件組怎麼選？
 products: [korena-caviar-5-piece-set, korena-classic-11-piece-set, korena-luxe-17-piece-set]
-answer: 只想試精華選 5 入組（NT$4,380，但沒有晚霜）；要精華＋晚霜＋煥顏露整套選 11 件組（NT$6,580）；確定會長期用、而且用得完兩套的才選 17 件組（NT$9,990）。價格為 2026-09-29 官網售價。
+answer: 這三組是 2026 年秋季活動的組合，2026-12-24 查官網都已下架，以下是當時的比較。只想試精華選 5 入組（NT$4,380，但沒有晚霜）；要精華＋晚霜＋煥顏露整套選 11 件組（NT$6,580）；確定會長期用、而且用得完兩套的才選 17 件組（NT$9,990）。價格為 2026-09-29 官網售價。
 rows:
   - label: 官網售價（2026-09-29）
     values: ['NT$4,380', 'NT$6,580', 'NT$9,990']
-  - label: 折扣碼 go1010 後
+  - label: 當時用折扣碼後
     values: ['NT$3,370', 'NT$5,570', 'NT$8,980']
   - label: 魚子金萃精華 50ml
     values: [1 瓶, 1 瓶, 2 瓶]
@@ -50,5 +50,5 @@ sources:
     url: https://www.korena.tw/products/korena-1010autumn-17sale
     publisher: KORENA 官網
     accessedAt: 2026-09-29
-updatedAt: 2026-09-29
+updatedAt: 2026-12-24
 ---

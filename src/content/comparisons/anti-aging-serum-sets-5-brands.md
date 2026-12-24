@@ -24,7 +24,7 @@ externals:
     name: MEDITHERAPY 抗老修護A醛精華 150ml
     brand: MEDITHERAPY
     url: https://www.meditherapy.tw/products/retinal
-answer: 六個品牌都以一瓶主力精華為核心，差別在主打成分和組合方式：KORENA 與克蘭詩是「主力精華＋周邊品項」，品木宣言是 A 醇加大容量單瓶，雅詩蘭黛與蘭蔻是同一款精華大份量囤貨。MEDITHERAPY 是 Amazon 評論數上萬的韓系 A 醛精華，價格只有其他組的零頭，評論多數回報有改善，但也有人爆痘、刺激。功效欄位是各品牌官方說法；KORENA 月奈已實測，其他品牌的使用體驗待實測後補上。價格為 2026-10-01 官方通路售價。
+answer: 六個品牌都以一瓶主力精華為核心，差別在主打成分和組合方式：KORENA 與克蘭詩是「主力精華＋周邊品項」，品木宣言是 A 醇加大容量單瓶，雅詩蘭黛與蘭蔻是同一款精華大份量囤貨。MEDITHERAPY 是 Amazon 評論數上萬的韓系 A 醛精華，價格只有其他組的零頭，評論多數回報有改善，但也有人爆痘、刺激。功效欄位是各品牌官方說法；KORENA 月奈已實測，其他品牌的使用體驗待實測後補上。價格為 2026-10-01 官方通路售價；其中 KORENA 那一組 2026-12-24 查官網已下架。
 rows:
   - label: 價格（2026-10-01）
     values:
@@ -165,5 +165,5 @@ sources:
     url: https://vocus.cc/article/690957a8fd89780001e842eb
     publisher: 萌蒂貓生活趣（方格子）
     accessedAt: 2026-10-01
-updatedAt: 2026-10-01
+updatedAt: 2026-12-24
 ---

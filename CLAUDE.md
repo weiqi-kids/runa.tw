@@ -58,7 +58,7 @@ pnpm verify     # build → 站內連結檢查 → 測試（字級、hex、草�
 ## 聯盟行銷
 
 購買按鈕由 `src/lib/affiliate.ts` 依品牌的 `affiliate` 設定自動轉成 iChannels 推廣連結（Deep Link，不需金鑰），連結帶 `rel="sponsored"`，頁面上不另外標示「聯盟連結」（月奈 2026-10-01 決定：不像電商推薦網站）。
-產品的 `buy.url` 一律填品牌官網原始網址。細節與 API 文件摘要在 `docs/ichannels-api.md`。
+產品的 `buy.url` 一律填品牌官網原始網址。官網下架的產品填 `endedAt`（查到的日期）並刪掉 `buy`：頁面不放購買按鈕與 Offer，頁首說明買不到了，首頁不再列進「我適合哪一組」。細節與 API 文件摘要在 `docs/ichannels-api.md`。
 購買按鈕點擊送 GA 事件 `buy_click`（自訂維度 `product_id`、`brand_id`、`placement`、`affiliate`），用 `pnpm seo clicks` 看。
 
 ## 視覺方向

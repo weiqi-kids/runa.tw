@@ -3,10 +3,12 @@ import { getEntries } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Share from '../components/Share.astro';
 import { listed, path, twd, ymd, isTesting, latestLog, SITE_NAME, TAGLINE, TOPICS } from '../lib/site';
-import { showcase, SOCIAL, COUPON } from '../lib/showcase';
+import { showcase, SOCIAL } from '../lib/showcase';
 import { PICKS, LOG_KINDS } from '../content.config';
 
-const { brands, products: all, pickIf } = await showcase();
+const { brands, products: all, pickIf: allPickIf } = await showcase();
+// 已下架的組合不再請讀者挑
+const pickIf = allPickIf.filter((p) => !p.entry.data.endedAt);
 // 實驗中的放「最近在研究」，有結論的才進 TOP 與推薦理由
 const testing = all.filter(isTesting).sort((a, b) => +(latestLog(b.data.log)?.date ?? 0) - +(latestLog(a.data.log)?.date ?? 0));
 const products = all.filter((p) => !isTesting(p));
@@ -30,7 +32,7 @@ const suggestions = [...needs.map((n) => n.data.name), ...categories.map((c) => 
 const site = Astro.site!.toString().replace(/\/$/, '');
 const firstPick = (p: (typeof products)[number]) => p.data.picks[0];
 ---
-<Base title={SITE_NAME} description={`${TAGLINE}正在研究的產品、已有結論的嚴選、我適合哪一組，每個產品都有實驗筆記、價格出處與更新紀錄。`}>
+<Base title={SITE_NAME} description={`${TAGLINE}正在研究的產品、已有結論的嚴選，每個產品都有實驗筆記、價格出處與更新紀錄。`}>
   <section class="a-hero">
     <div class="a-shell a-hero-grid">
       <div>
@@ -58,7 +60,6 @@ const firstPick = (p: (typeof products)[number]) => p.data.picks[0];
           <img src={labCover ?? '/images/korena/set-5.png'} alt="" width="480" height="480" />
           <figcaption>{labCover ? `實驗中 ✦ ${brands.get(testing[0].data.brand.id)?.split(' ')[0]}` : '入門首選 5 入組'}</figcaption>
         </figure>
-        <div class="a-sticker a-sticker-hero"><span>折扣碼再折<b>{twd(COUPON.off).replace('NT', '')}</b></span></div>
       </div>
     </div>
   </section>
@@ -130,7 +131,7 @@ const firstPick = (p: (typeof products)[number]) => p.data.picks[0];
               <p>{firstPick(p) && <span class="a-chip">{PICKS[firstPick(p)]}</span>} {brands.get(p.data.brand.id)}</p>
               <h3><a href={path.product(p.id)}>{p.data.name}</a></h3>
               <p>{p.data.verdict}</p>
-              {p.data.price && <div class="a-price"><b>{twd(p.data.price.amount)}</b><span>官網價・{ymd(p.data.price.asOf)}</span></div>}
+              {p.data.price && <div class="a-price"><b>{twd(p.data.price.amount)}</b><span>{p.data.endedAt ? '已下架・當時活動價' : '官網價'}・{ymd(p.data.price.asOf)}</span></div>}
             </div>
           </article>
         ))}

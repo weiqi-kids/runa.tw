@@ -183,6 +183,8 @@ const products = defineCollection({
     }).optional(),
     // 填品牌官網的原始網址。品牌有設 affiliate 時，頁面會自動轉成推廣連結（src/lib/affiliate.ts）。
     buy: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+    // 官網已下架（查到的日期）。填了就不放購買按鈕、不輸出 Offer，價格標成當時的活動價，頁首說明已下架。
+    endedAt: date.optional(),
 
     media: z.array(media).default([]),
     faq: z.array(faq).default([]),
@@ -195,6 +197,9 @@ const products = defineCollection({
   }).superRefine((p, ctx) => {
     if (p.status === 'published' && p.sources.length === 0) {
       ctx.addIssue({ code: 'custom', path: ['sources'], message: 'published 的產品至少要有一筆資料來源' });
+    }
+    if (p.endedAt && p.buy.length > 0) {
+      ctx.addIssue({ code: 'custom', path: ['buy'], message: '已下架（endedAt）的產品不能留購買連結' });
     }
     if (p.stage === 'concluded') {
       for (const k of ['fitFor', 'notFitFor', 'pros', 'cons'] as const) {
