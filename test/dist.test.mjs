@@ -22,12 +22,12 @@ async function draftPaths() {
   return out;
 }
 
-test('草稿頁 noindex、沒有 JSON-LD、有未實測橫幅', async () => {
+test('草稿頁 noindex、沒有 JSON-LD、有未查證橫幅', async () => {
   for (const p of await draftPaths()) {
     const html = await read(`${p}index.html`);
     assert.match(html, /<meta name="robots" content="noindex">/, p);
     assert.doesNotMatch(html, /application\/ld\+json/, p);
-    assert.match(html, /草稿・未實測/, p);
+    assert.match(html, /草稿・未查證/, p);
   }
 });
 
@@ -150,4 +150,31 @@ test('已下架的產品頁有官網單賣的單瓶，連結帶 sponsored', asyn
   const links = [...html.matchAll(/<a class="sg-go"[^>]*>/g)].map((m) => m[0]);
   assert.equal(links.length, 3);
   for (const a of links) { assert.match(a, /rel="sponsored noopener"/); assert.match(a, /tourl=https%3A%2F%2Fwww\.korena\.tw%2Fproducts%2F/); }
+});
+
+test('沒有使用紀錄的產品：標題與分享標題不寫「評價」，結構化資料沒有 Review／評分', async () => {
+  const base = path.resolve('src/content/products');
+  for (const f of (await readdir(base)).filter((n) => n.endsWith('.md'))) {
+    const fm = (await readFile(path.join(base, f), 'utf-8')).split(/^---$/m)[1];
+    if (/^\s+kind:\s*(?:observe|result)\s*$/m.test(fm)) continue;
+    const p = `products/${f.replace(/\.md$/, '')}/index.html`;
+    const html = await read(p);
+    const heads = [html.match(/<title>[^<]*/)[0], html.match(/<meta property="og:title"[^>]*>/)[0], html.match(/<h1[^>]*>[^<]*/)[0]];
+    for (const h of heads) assert.doesNotMatch(h, /評價|心得|實測|開箱/, `${p} ${h}`);
+    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      assert.doesNotMatch(m[1], /"@type":"(?:Review|AggregateRating|Rating)"|"(?:review|aggregateRating|reviewRating)":/, p);
+    }
+  }
+});
+
+test('結構化資料：Product 至少有 offers、review、aggregateRating 其中一項（Google 必要欄位）', async () => {
+  const walkLd = (o, f) => {
+    if (Array.isArray(o)) return o.forEach((x) => walkLd(x, f));
+    if (!o || typeof o !== 'object') return;
+    if (o['@type'] === 'Product') assert.ok(o.offers || o.review || o.aggregateRating, `${f} 的 Product 缺 offers／review／aggregateRating`);
+    Object.values(o).forEach((x) => walkLd(x, f));
+  };
+  for (const f of (await readdir(DIST, { recursive: true })).filter((n) => n.endsWith('.html'))) {
+    for (const m of (await read(f)).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) walkLd(JSON.parse(m[1]), f);
+  }
 });

@@ -25,6 +25,9 @@ const competitors = await getEntries(d.competitors);
 const comparisons = (await listed('comparisons')).filter((c) => c.data.products.some((p) => p.id === product.id));
 const draft = isDraft(product);
 const testing = d.stage === 'testing';
+// 有「使用中」或「結論」的筆記才算有使用紀錄。沒有就不輸出 Review，標題也不寫「評價」
+const used = d.log.some((e) => e.kind !== 'prep');
+const pageTitle = `${d.name} ${used ? '評價' : testing ? '成分' : '成分與規格整理'}${testing ? '與實驗筆記' : ''}`;
 // 實驗筆記：新的在上面。有開始日就標「第 N 天」（開始那天是第 1 天），開始前的功課不標。
 const start = d.experiment?.startedAt;
 const dayOf = (dt: Date) => (start && +dt >= +start ? Math.floor((+dt - +start) / 86400000) + 1 : null);
@@ -36,10 +39,14 @@ const list = (items: string[]) => ({
   '@type': 'ItemList',
   itemListElement: items.map((name, i) => ({ '@type': 'ListItem', position: i + 1, name })),
 });
-// Product + 編輯評論（pros/cons 走 positiveNotes / negativeNotes，Google 的編輯評論支援這組欄位）。
+const hero = d.image ?? '/images/korena/mood-gold.jpg';
+const hasOffer = !!d.price && !d.endedAt;
+const hasReview = used && !testing;
+// 還在賣（Offer）或有使用紀錄（編輯評論，pros/cons 走 positiveNotes／negativeNotes）才輸出 Product：
+// Google 的 Product 至少要有 offers、review、aggregateRating 其中一項。兩者都沒有的就是整理官網資料的文章，輸出 Article。
 // 只放頁面上看得到的欄位；沒有的就不輸出，不補預設值。
 const jsonLd: object[] = [
-  {
+  ...(hasOffer || hasReview ? [{
     '@context': 'https://schema.org',
     '@type': 'Product',
     '@id': `${url}#product`,
@@ -49,16 +56,15 @@ const jsonLd: object[] = [
     brand: { '@type': 'Brand', name: brand.data.name },
     category: category.data.name,
     ...(d.image ? { image: new URL(d.image, `${site}/`).toString() } : {}),
-    ...(d.price && !d.endedAt ? {
+    ...(hasOffer ? {
       offers: {
         '@type': 'Offer',
-        price: d.price.amount,
-        priceCurrency: d.price.currency,
-        url: d.buy[0]?.url ?? d.price.source,
+        price: d.price!.amount,
+        priceCurrency: d.price!.currency,
+        url: d.buy[0]?.url ?? d.price!.source,
       },
     } : {}),
-    // 實驗中還沒有結論，不輸出評論
-    ...(testing ? {} : {
+    ...(hasReview ? {
       review: {
         '@type': 'Review',
         author: { '@type': 'Organization', name: '月奈創角', url: `${site}/` },
@@ -67,7 +73,7 @@ const jsonLd: object[] = [
         positiveNotes: list(d.pros),
         negativeNotes: list(d.cons.map((c) => c.text)),
       },
-    }),
+    } : {}),
   },
   {
     '@context': 'https://schema.org',
@@ -79,7 +85,21 @@ const jsonLd: object[] = [
     dateModified: ymd(d.updatedAt),
     about: { '@id': `${url}#product` },
     ...citationLd(d.sources),
-  },
+  }] : [{
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: pageTitle,
+    description: d.verdict,
+    inLanguage: 'zh-Hant-TW',
+    image: new URL(hero, `${site}/`).toString(),
+    datePublished: ymd(d.publishedAt),
+    dateModified: ymd(d.updatedAt),
+    author: { '@type': 'Organization', name: '月奈創角', url: `${site}/` },
+    publisher: { '@id': `${site}/#org` },
+    mainEntityOfPage: url,
+    about: { '@type': 'Brand', name: brand.data.name },
+    ...citationLd(d.sources),
+  }]),
   ...d.media.filter((m) => m.uploadDate && m.thumbnail).map((m) => ({
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
@@ -98,18 +118,15 @@ if (d.faq.length) jsonLd.push({
 
 const { pickIf } = await showcase();
 const singles = singlesFor([product]);
-const hero = d.image ?? '/images/korena/mood-gold.jpg';
 const heroImg = cut(hero);
 const gallery = d.gallery.slice(0, 2);
-// 有「使用中」或「結論」的筆記才算有使用紀錄
-const used = d.log.some((e) => e.kind !== 'prep');
 const hasCompare = pickIf.some((p) => p.entry.id === product.id);
 const buy = d.buy[0];
 const go = buy ? outbound(buy.url, brand) : null;
 
 ---
 <Base
-  title={`${d.name} 評價${testing ? '與實驗筆記' : ''}`}
+  title={pageTitle}
   description={d.verdict}
   draft={draft}
   image={hero}

@@ -30,7 +30,7 @@ pnpm verify     # build → 站內連結檢查 → 測試（字級、hex、草�
 影音掛在 `products[].media`，不另開集合；`/media/` 只是彙整頁。
 嚴選分區（最新、本月、編輯、黑科技、冷門好物、值得關注）是 `products[].picks` 標籤，不是獨立網址。
 指南依主題分組（`src/lib/site.ts` 的 `TOPICS`，含閱讀順序與同主題的比較頁），首頁「從問題找答案」和 `/guides/` 都照它排；新寫的指南要加進去，測試擋著。
-頁面 `<title>` 對準讀者的搜尋字（`docs/關鍵字規劃.md`）：產品頁＝「品名 評價」（實驗中加「與實驗筆記」），品類頁＝「品類推薦：怎麼選」，品牌頁＝「品牌名 是什麼品牌？背景與產品線」。
+頁面 `<title>` 對準讀者的搜尋字（`docs/關鍵字規劃.md`）：產品頁＝「品名 成分與規格整理」（實驗中是「品名 成分與實驗筆記」；有使用紀錄之後才改用「評價」，程式自動切換），品類頁＝「品類推薦：怎麼選」，品牌頁＝「品牌名 是什麼品牌？背景與產品線」。
 
 ## 不可以違反
 
@@ -38,10 +38,10 @@ pnpm verify     # build → 站內連結檢查 → 測試（字級、hex、草�
 2. **價格一定帶 `asOf` 與 `source`。** 不採信原價與「現省」，比較一律用售價重算，算式寫在頁面上。
 3. **有結論的產品至少一項 `fitFor`、`notFitFor`、`pros`、`cons`。** schema 擋著。`cons` 可寫成 `{ text, kind }` 標性質（`no-effect`／`side-effect`／`purchase`），來源沒講清楚就寫純字串。
 4. **`status` 管公開，`stage` 管研究進度，兩者分開。**
-   `status` 預設 draft：draft → noindex、無 JSON-LD、不進 sitemap／llms.txt、頁首掛「草稿・未實測」。published 必須有 `sources`。
+   `status` 預設 draft：draft → noindex、無 JSON-LD、不進 sitemap／llms.txt、頁首掛「草稿・未查證」。published 必須有 `sources`。
    `stage`：`testing`（實驗中）要有 `experiment`（想驗證什麼、觀察什麼）與至少一筆 `log`，不輸出 Review 結構化資料（測試擋著）；`concluded`（已整理，預設值）要符合第 3 條。實驗中的頁面可以 published。
    實驗筆記只記真的發生過的事：開始前的功課 Claude 可以從官網整理，使用中的觀察要月奈提供，不代寫。
-   **沒有使用紀錄（`log` 沒有 `observe`／`result`）就不能寫成用過**：不寫「實測」「月奈的結論」「正在用」，也不寫膚感和效果，改寫「依官網資料整理」並說明本站沒有使用紀錄（站主 2026-12-24 定案）。`test/dist.test.mjs` 擋著。
+   **沒有使用紀錄（`log` 沒有 `observe`／`result`）就不能寫成用過**：不寫「實測」「月奈的結論」「正在用」，也不寫膚感和效果，改寫「依官網資料整理」並說明本站沒有使用紀錄（站主 2026-12-24 定案）。標題不寫「評價」，也不輸出 Review 結構化資料；已下架又沒有使用紀錄的（沒有 Offer 也沒有 Review）輸出 Article，不輸出 Product。`test/dist.test.mjs` 擋著。
    正式站的列表頁（首頁、嚴選、品類、需求、比較列表、搜尋）只列 published（`listed()`），草稿只能用直接網址打開給站主審閱。測試擋著。
 5. **網址發出就不變。** 檔名＝slug。改名要做 301。
 6. **證據鏈：內文的事實句要標〔n〕。** 含數字、或寫「醫院／衛福部／研究／官網說」的句子，句尾標〔n〕，n 是頁尾 `sources` 第 n 筆（建置後轉成上標連結，JSON-LD 輸出 `citation`）。指南的每筆來源都要在內文被引用；查不到的事寫「沒有查到」，不編。`answer`／`faq` 不寫〔n〕。細則與例外在 `docs/選品SOP.md`「證據鏈」，`test/evidence.test.mjs` 擋著。

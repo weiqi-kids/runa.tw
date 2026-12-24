@@ -16,7 +16,7 @@ const img = cut(d.image);
         <p class="pcard-tags">
           {d.endedAt && <span class="tag tag-end">已下架</span>}
           {isTesting(product) && <span class="tag tag-lab">實驗中</span>}
-          {isDraft(product) && <span class="tag tag-draft">未實測</span>}
+          {isDraft(product) && <span class="tag tag-draft">草稿</span>}
           {d.picks.map((p) => <span class="tag">{PICKS[p]}</span>)}
         </p>
         {brand && <p class="pcard-brand">{brand}</p>}

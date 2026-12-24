@@ -126,12 +126,14 @@ sources:
     publisher: '@cosme 台灣'
     accessedAt: 2026-10-03
 publishedAt: 2026-10-03
-updatedAt: 2026-10-03
+updatedAt: 2026-12-24
 changelog:
   - date: 2026-10-03
     note: 開始研究。成分、價格、注意事項取自官網。
   - date: 2026-10-03
     note: 補上網路心得、研究文獻與併用方式；觀察延長到第 8 週。
+  - date: 2026-12-24
+    note: 還沒開始用，標題改成「成分與實驗筆記」。
 ---
 
 ## 品牌宣稱（本站未驗證）

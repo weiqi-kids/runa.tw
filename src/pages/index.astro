@@ -36,7 +36,7 @@ const suggestions = [...needs.map((n) => n.data.name), ...categories.map((c) => 
 const site = Astro.site!.toString().replace(/\/$/, '');
 const firstPick = (p: (typeof products)[number]) => p.data.picks[0];
 ---
-<Base title={SITE_NAME} description={`${TAGLINE}正在研究的產品、整理好的嚴選，每個產品都有實驗筆記、價格出處與更新紀錄。`}>
+<Base title={SITE_NAME} description={`${TAGLINE}正在研究的產品、整理好的嚴選，每個產品都附價格出處與更新紀錄。`}>
   <section class="h-hero">
     <div class="a-shell h-hero-grid">
       <div class="h-title">
