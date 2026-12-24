@@ -1,0 +1,34 @@
+---
+// 組合下架了，官網現在單賣的單瓶。資料在 src/lib/singles.ts。
+import { getEntry } from 'astro:content';
+import { SINGLES } from '../lib/singles';
+import { outbound } from '../lib/affiliate';
+import { twd, ymd } from '../lib/site';
+interface Props { brandId: string; place: string }
+const { brandId, place } = Astro.props;
+const s = SINGLES[brandId];
+const brand = await getEntry('brands', brandId);
+const items = s && brand ? s.items.map((i) => ({ ...i, go: outbound(i.url, brand) })) : [];
+---
+{items.length > 0 && (
+  <section class="sg" id="singles">
+    <div class="a-shell sg-grid">
+      <header>
+        <h2><span>組合下架了，</span><span>{s.brand} 官網</span><span>單賣這 {items.length} 瓶</span></h2>
+        <p>品名、容量、價格與圖片取自官網商品頁，{ymd(s.checkedAt)} 查。活動價會變動，以官網為準。</p>
+      </header>
+      <ul class="sg-shelf">
+        {items.map((i) => (
+          <li>
+            <img src={i.image} alt={`${s.brand} ${i.name}`} width="600" height="600" loading="lazy" />
+            <h3>{i.name} <span>{i.size}</span></h3>
+            <p class="sg-price"><b>{twd(i.price)}</b>{i.soldOut && <span class="h-mark h-mark-ink">官網標示已售完</span>}</p>
+            <p class="sg-facts">{i.facts.map((f) => <span>{f}</span>)}</p>
+            <a class="sg-go" href={i.go.href} target="_blank" rel={i.go.rel} data-out={i.id} data-brand={brandId} data-place={place}>{i.soldOut ? '到官網看補貨' : '到官網看'} ↗</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <script>import '../lib/buy-click';</script>
+  </section>
+)}

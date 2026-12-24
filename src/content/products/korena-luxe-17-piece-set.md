@@ -5,14 +5,13 @@ brand: korena
 category: anti-aging-skincare-sets
 needs: []
 picks: [watch]
-gallery: [/images/korena/mood-gold.jpg]
-verdict: 三大招牌各兩瓶，再加一瓶 280ml 粉鑽乳從臉寵到身體——每瓶平均下來最划算，適合兩人一起用或已經愛上 KORENA 的回購族。
-whySelected: 已經確定喜歡 KORENA，這組把單瓶價格壓到最低，還多了一瓶身體用的粉鑽乳；和另一半、家人分著用剛剛好。
+verdict: 依官網資料整理：精華、晚霜、煥顏露各兩瓶，加一瓶 280ml 粉鑽乳，三組裡每瓶平均價格最低，份量適合兩個人分。本站沒有使用紀錄。
+whySelected: 官網活動頁標示「最划算」。用售價除以正裝瓶數，三組裡這組確實最低，另外多一瓶身體用的粉鑽乳；代價是份量大，要算效期內用不用得完。
 fitFor:
-  - 已經愛用、確定會回購的人
+  - 已經在用、確定會回購的人
   - 想和另一半或家人一起保養的人
 notFitFor:
-  - 第一次試用的人（看 5 入組）
+  - 第一次買這個品牌的人（看 5 入組）
 highlights:
   - 正裝 7 瓶：魚子精華 ×2、小藍鑽晚霜 ×2、煥顏露 ×2、粉鑽乳 280ml
   - 精美面膜禮盒、面膜體驗組 ×3、10ml 魚子精華旅行瓶 ×2、化妝包、品牌手鏡
@@ -45,6 +44,18 @@ sources:
     url: https://www.korena.tw/products/korena-1010autumn-17sale
     publisher: KORENA 官網
     accessedAt: 2026-09-29
+  - title: 璀璨時空魚子金萃精華 50ml
+    url: https://www.korena.tw/products/eclat-dor-truffle-gold-essence-1r
+    publisher: KORENA 官網
+    accessedAt: 2026-12-24
+  - title: 璀璨時空小藍鑽晚霜 50ml
+    url: https://www.korena.tw/products/radiant-caviar-truffle-gold-eternal-creamr
+    publisher: KORENA 官網
+    accessedAt: 2026-12-24
+  - title: 璀璨時空魚子金萃煥顏露 120ml
+    url: https://www.korena.tw/products/truffle-gold-tonerr
+    publisher: KORENA 官網
+    accessedAt: 2026-12-24
 publishedAt: 2026-09-29
 updatedAt: 2026-12-24
 changelog:
@@ -56,17 +67,19 @@ changelog:
     note: 補內鏈，連到保養品組合怎麼挑指南。
   - date: 2026-12-24
     note: 官網已下架這一組，撤下購買按鈕與折扣碼。
+  - date: 2026-12-24
+    note: 說明改成依官網資料整理，補上官網單賣的精華、晚霜、煥顏露與查詢當天的價格。
 ---
 
-## 月奈怎麼看
+## 依官網資料整理
 
-這組是量大管飽的回購款：每個招牌品都有兩瓶，外加一瓶身體用的粉鑽乳，所以平均一瓶的價錢在三組裡最低。省的錢是用份量換來的，能不能真的省到，要看用不用得完。
+以下整理自 KORENA 官網的組合內容、規格與售價，本站沒有使用紀錄，所以不寫膚感和效果。〔1〕
 
-最順的用法是兩個人分：一人拿一套精華、晚霜、煥顏露，各自帶一支旅行瓶，粉鑽乳放在浴室共用。一個人用的話，把第二套當作半年後的補貨，但官網這一頁沒有寫開封後多久要用完，本站沒有查到，所以效期只能當作最晚的期限，不是建議用到那天。估不準自己一年內用不用得完，就買[11 件組](/products/korena-classic-11-piece-set/)，第二套等快見底再回購，價差不大，手上也不會積庫存。
+七瓶正裝平均約 NT$1,427，在三組裡最低。省下來的錢是用份量換的：精華、晚霜、煥顏露各兩瓶，效期都在 2027 年 10 月，用不完就不算省。〔1〕
 
-第一次接觸這個品牌的人，不建議從這組開始，先看[5 入組](/products/korena-caviar-5-piece-set/)。從中間那組升上來，要多付三千多，換到整整一輪的招牌正裝加一瓶身體乳，攤到每一瓶很低，是前面幾種買法裡加碼最划算的；前提一樣是用得完。
+兩個人分，一人一套剛好。一個人用要先估用量；官網這一頁沒有寫開封後多久要用完，本站沒有查到，效期只能當作最晚的期限。估不準就買[11 件組](/products/korena-classic-11-piece-set/)。〔1〕
 
-折扣碼用在這組，折掉的比例最小，但折完平均一瓶仍然最低。逐項對照在[比較表](/comparisons/korena-5-vs-11-vs-17-piece-set/)，算划不划算的步驟整理在[保養品組合怎麼挑](/guides/how-to-read-skincare-bundle/)。
+第一次買這個品牌，從[5 入組](/products/korena-caviar-5-piece-set/)的份量開始比較容易用完。逐項對照在[比較表](/comparisons/korena-5-vs-11-vs-17-piece-set/)，算划不划算的步驟整理在[保養品組合怎麼挑](/guides/how-to-read-skincare-bundle/)。〔1〕
 
 ## 官網怎麼介紹
 

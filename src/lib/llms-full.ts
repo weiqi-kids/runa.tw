@@ -3,6 +3,7 @@
 // 透過 astro.config.mjs 的 injectRoute 掛路由（entrypoint 指到這裡），不進 src/pages。
 import type { APIRoute } from 'astro';
 import { published, path, ymd, twd, SITE_NAME, TAGLINE } from './site';
+import { SINGLES } from './singles';
 import { CON_KINDS, LOG_KINDS } from '../content.config';
 
 type Src = { title: string; url: string; publisher?: string; accessedAt: Date };
@@ -28,8 +29,8 @@ export const GET: APIRoute = async ({ site }) => {
     const opt = (label: string, xs: string[]) => (xs.length ? [`${label}：${xs.join('；')}`] : []);
     return [
       `## 產品：${d.name}`, `網址：${o}${path.product(p.id)}`,
-      ...(testing ? ['研究進度：實驗中（尚未下結論，以下「適合誰」等是官網說法或開始前已知的限制）'] : []),
-      `${testing ? '現況' : '一句話結論'}：${d.verdict}`,
+      ...(testing ? [`研究進度：實驗中（尚未下結論${d.experiment?.startedAt ? '' : '，還沒開始用'}，以下「適合誰」等是官網說法或開始前已知的限制）`] : []),
+      `${testing ? '現況' : '重點'}：${d.verdict}`,
       ...(d.experiment ? [`想驗證：${d.experiment.question}`, `觀察項目：${d.experiment.watch.join('；')}`] : []),
       ...opt('適合誰', d.fitFor),
       ...opt('不適合誰', d.notFitFor),
@@ -38,6 +39,7 @@ export const GET: APIRoute = async ({ site }) => {
       ...(d.log.length ? ['', '實驗筆記：', ...[...d.log].sort((a, b) => +a.date - +b.date).map((e) => `- ${ymd(e.date)}［${LOG_KINDS[e.kind]}］${e.title}：${e.note}${e.refs.length ? `（資料：${e.refs.map((r) => r.url).join('、')}）` : ''}`)] : []),
       ...(d.price ? [`價格：${twd(d.price.amount)}（${ymd(d.price.asOf)} 查閱，${d.price.source}）`] : []),
       ...(d.endedAt ? [`販售狀態：${ymd(d.endedAt)} 查官網已下架，買不到了`] : []),
+      ...(d.endedAt && SINGLES[d.brand.id] ? [`官網單賣（${ymd(SINGLES[d.brand.id].checkedAt)} 查）：${SINGLES[d.brand.id].items.map((i) => `${i.name} ${i.size} ${twd(i.price)}${i.soldOut ? '（標示已售完）' : ''} ${i.url}`).join('；')}`] : []),
       ...faqBlock(d.faq),
       '', p.body?.trim() ?? '',
       ...citeBlock(d.sources),

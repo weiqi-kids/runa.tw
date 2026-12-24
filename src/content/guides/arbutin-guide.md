@@ -74,4 +74,4 @@ updatedAt: 2026-10-03
 
 ## 月奈怎麼看
 
-熊果素通常不會單獨用，常跟傳明酸、B3 放在同一瓶。月奈正在實驗的 [BFFECT 修修瓶](/products/bffect-tranexamic-acid-2-whitening-serum/)就是傳明酸加熊果素，8 週紀錄在[研究筆記](/lab/)。傳明酸的部分見[傳明酸是什麼？](/guides/tranexamic-acid-guide/)。
+熊果素通常不會單獨用，常跟傳明酸、B3 放在同一瓶。月奈準備實驗的 [BFFECT 修修瓶](/products/bffect-tranexamic-acid-2-whitening-serum/)就是傳明酸加熊果素，開始前的功課在[研究筆記](/lab/)。傳明酸的部分見[傳明酸是什麼？](/guides/tranexamic-acid-guide/)。

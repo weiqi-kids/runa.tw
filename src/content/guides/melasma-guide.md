@@ -96,4 +96,4 @@ updatedAt: 2026-11-04
 
 ## 月奈怎麼看
 
-肝斑是長期戰，最怕急：一下子疊很多瓶、跑去打很強的雷射，反而越弄越黑。月奈正在用 [BFFECT 修修瓶](/products/bffect-tranexamic-acid-2-whitening-serum/)做 8 週實驗，只留一瓶淡斑精華、保濕和防曬，紀錄在[研究筆記](/lab/)。
+肝斑是長期戰，最怕急：一下子疊很多瓶、跑去打很強的雷射，反而越弄越黑。月奈準備用 [BFFECT 修修瓶](/products/bffect-tranexamic-acid-2-whitening-serum/)做 8 週實驗，只留一瓶淡斑精華、保濕和防曬；目前還沒開始用，開始前的功課在[研究筆記](/lab/)。

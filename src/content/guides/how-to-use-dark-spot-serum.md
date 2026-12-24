@@ -116,4 +116,4 @@ updatedAt: 2026-12-22
 
 ## 月奈怎麼看
 
-淡斑精華最常見的失敗，不是產品不好，而是斑選錯、太早放棄、或防曬沒做好。月奈正在用 [BFFECT 修修瓶](/products/bffect-tranexamic-acid-2-whitening-serum/)照這套方法做 8 週實驗：早晚擦、只留保濕和防曬、第 28 天和第 56 天各檢查一次，紀錄在[研究筆記](/lab/)。還在挑哪一瓶，三款的成分、價格和併用限制整理在[淡斑精華比較](/comparisons/dark-spot-serums-tranexamic-niacinamide/)。成分怎麼選，見[傳明酸、熊果素、維他命 C 差在哪？](/guides/tranexamic-arbutin-vitamin-c/)。
+淡斑精華最常見的失敗，不是產品不好，而是斑選錯、太早放棄、或防曬沒做好。月奈準備用 [BFFECT 修修瓶](/products/bffect-tranexamic-acid-2-whitening-serum/)照這套方法做 8 週實驗：早晚擦、只留保濕和防曬、第 28 天和第 56 天各檢查一次。目前還沒開始用，開始前的功課在[研究筆記](/lab/)。還在挑哪一瓶，三款的成分、價格和併用限制整理在[淡斑精華比較](/comparisons/dark-spot-serums-tranexamic-niacinamide/)。成分怎麼選，見[傳明酸、熊果素、維他命 C 差在哪？](/guides/tranexamic-arbutin-vitamin-c/)。

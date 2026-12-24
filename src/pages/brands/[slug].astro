@@ -1,6 +1,10 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Singles from '../../components/Singles.astro';
+import { singlesFor } from '../../lib/singles';
+import { cut } from '../../lib/showcase';
 import ProductCard from '../../components/ProductCard.astro';
 import { all, listed, path } from '../../lib/site';
 
@@ -11,6 +15,7 @@ const { brand } = Astro.props as { brand: CollectionEntry<'brands'> };
 const d = brand.data;
 const { Content } = await render(brand);
 const products = (await listed('products')).filter((p) => p.data.brand.id === brand.id);
+const photoOf = products.find((p) => p.data.image)?.data.image;
 const site = Astro.site!.toString().replace(/\/$/, '');
 const jsonLd = [{
   '@context': 'https://schema.org', '@type': 'Brand', name: d.name, description: d.summary,
@@ -22,19 +27,16 @@ const draft = (await all('products')).filter((p) => p.data.brand.id === brand.id
 ---
 <Base title={`${d.name} 是什麼品牌？背景與產品線`} description={d.summary} draft={draft} jsonLd={jsonLd}
   crumbs={[{ name: '品牌', path: '/categories/' }, { name: d.name, path: path.brand(brand.id) }]}>
-  <article class="shell">
-    <header class="page-hd">
-      <p class="kicker">品牌{d.country && <>・{d.country}</>}</p>
-      <h1>{d.name}</h1>
-      <p class="lead">{d.summary}</p>
-      {d.website && <p><a href={d.website} rel="nofollow noopener" target="_blank">官方網站 ↗</a></p>}
-    </header>
-    <section class="block prose">
-      <Content />
-    </section>
-    <section class="block">
+  <article>
+    <PageHead title={d.name} lead={d.summary} img={photoOf && cut(photoOf)}>
+      <Fragment slot="kicker">品牌{d.country && <>・{d.country}</>}</Fragment>
+      {d.website && <p><a class="a-btn a-btn-ghost" href={d.website} rel="nofollow noopener" target="_blank">官方網站 ↗</a></p>}
+    </PageHead>
+    {brand.body?.trim() && <section class="shell prose prose-solo"><Content /></section>}
+    <section class="shell block">
       <h2>月奈創角收錄的 {d.name} 產品</h2>
-      <div class="grid cards">{products.map((p) => <ProductCard product={p} />)}</div>
+      <div class="cards">{products.map((p) => <ProductCard product={p} />)}</div>
     </section>
+    {singlesFor(products).map((b) => <Singles brandId={b} place="brand-singles" />)}
   </article>
 </Base>

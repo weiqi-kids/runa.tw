@@ -1,11 +1,13 @@
 ---
 import { getEntry, getEntries, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Singles from '../../components/Singles.astro';
+import { singlesFor } from '../../lib/singles';
+import { showcase, cut, photo } from '../../lib/showcase';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import Share from '../../components/Share.astro';
-import { showcase } from '../../lib/showcase';
 import { outbound } from '../../lib/affiliate';
 import { all, listed, path, twd, ymd, isDraft, citationLd, MEDIA_LABEL } from '../../lib/site';
 import { PICKS, CON_KINDS, STAGES, LOG_KINDS } from '../../content.config';
@@ -95,8 +97,12 @@ if (d.faq.length) jsonLd.push({
 });
 
 const { pickIf } = await showcase();
+const singles = singlesFor([product]);
 const hero = d.image ?? '/images/korena/mood-gold.jpg';
-const gallery = d.gallery.length ? [hero, ...d.gallery].slice(0, 3) : [];
+const heroImg = cut(hero);
+const gallery = d.gallery.slice(0, 2);
+// 有「使用中」或「結論」的筆記才算有使用紀錄
+const used = d.log.some((e) => e.kind !== 'prep');
 const hasCompare = pickIf.some((p) => p.entry.id === product.id);
 const buy = d.buy[0];
 const go = buy ? outbound(buy.url, brand) : null;
@@ -116,48 +122,46 @@ const go = buy ? outbound(buy.url, brand) : null;
 >
   <div class="a-shell a-prod">
     <div class="a-prod-media">
-      <figure class="a-polaroid">
+      <figure class="h-pola">
         <span class="a-tape"></span>
-        <img src={hero} alt={d.name} width="600" height="750" />
-        <figcaption>{brand.data.name} ✦ {testing ? '實驗中' : '月奈嚴選'}</figcaption>
+        <img src={heroImg.src} alt={d.name} width={heroImg.w} height={heroImg.h} fetchpriority="high" />
+        <figcaption>{brand.data.name} ✦ {testing ? '實驗中' : d.endedAt ? '已下架' : '月奈嚴選'}</figcaption>
       </figure>
-      {gallery.length > 0 && <div class="a-thumbs">{gallery.map((g) => <img src={g} alt="" loading="lazy" width="96" height="96" />)}</div>}
+      {gallery.length > 0 && <div class="a-thumbs">{gallery.map((g) => <a href={g} target="_blank" rel="noopener" aria-label="看大圖"><img src={g} alt="" loading="lazy" width={photo(g).w} height={photo(g).h} /></a>)}</div>}
     </div>
 
     <div>
-      <p>
+      <p class="p-tags">
         {testing && <><span class="a-chip a-chip-lab">{STAGES.testing}{start ? `・${ymd(start)} 開始` : ''}</span> </>}
-        <a class="a-chip" href={path.brand(brand.id)}>{brand.data.name}</a>
-        {d.picks.map((k) => <> <a class="a-chip a-chip-mint" href={`/picks/#${k}`}>{PICKS[k]}</a></>)}
+        <a class="p-tag" href={path.brand(brand.id)}>{brand.data.name}</a>
+        {d.picks.map((k) => <> <a class="p-tag" href={`/picks/#${k}`}>{PICKS[k]}</a></>)}
       </p>
       <h1>{d.name}</h1>
-      <div class={testing ? 'a-say a-say-lab' : 'a-say'}><p>{d.verdict}</p></div>
+      <p class="p-say"><b>{testing ? '現況' : used ? '重點' : '官網整理'}</b>{d.verdict}</p>
 
       {d.price && <p class="a-bigprice">{twd(d.price.amount)}<small>{d.endedAt ? `${ymd(d.price.asOf)} 的活動價` : <a href={d.price.source} rel="nofollow noopener" target="_blank">{ymd(d.price.asOf)} 官網價</a>}</small></p>}
-      {d.endedAt && <p><strong>這一組已經買不到了。</strong>{ymd(d.endedAt)} 查 {brand.data.name} 官網，商品頁已下架。以下是當時的內容，留作參考。</p>}
+      {d.endedAt && <p class="p-ended"><strong>這一組已經買不到了。</strong>{ymd(d.endedAt)} 查 {brand.data.name} 官網，商品頁已下架。以下是當時的內容，留作參考。{singles.length > 0 && <> <a href="#singles">看官網現在單賣的精華、晚霜、煥顏露 ↓</a></>}</p>}
       <div class="a-cta-row">
         {buy && go && <a class="a-btn a-btn-main" href={go.href} target="_blank" rel={go.rel} data-out={product.id} data-brand={brand.id} data-place="hero">{buy.label} ↗</a>}
         {testing && <a class="a-btn a-btn-ghost" href="#lab">看實驗筆記</a>}
         {hasCompare && <a class="a-btn a-btn-ghost" href="#compare">跟其他組比比看</a>}
       </div>
-      <div style="margin-top:1.5rem"><Share url={`${site}${path.product(product.id)}`} text={`月奈推薦：${d.name}——${d.verdict}`} /></div>
+      <div class="p-share"><Share url={`${site}${path.product(product.id)}`} text={`月奈創角：${d.name}——${d.verdict}`} /></div>
     </div>
   </div>
 
-  {!d.experiment && (
-    <div class="a-shell">
-      <section class="block prose" id="notes"><Content /></section>
-    </div>
-  )}
+  {singles.map((b) => <Singles brandId={b} place="ended-singles" />)}
 
-  <section class="a-sec a-band" id="why">
-    <div class="a-shell a-prod" style="padding:0">
+  {!d.experiment && <section class="a-shell prose prose-solo" id="notes"><Content /></section>}
+
+  <section class="band" id="why">
+    <div class="a-shell p-why">
       <div>
-        <h2>{testing ? '為什麼想研究它' : '為什麼月奈選它'}</h2>
+        <h2>{testing ? '為什麼想研究它' : '為什麼收錄它'}</h2>
         <p>{d.whySelected}</p>
         {d.experiment && <>
           <h3>這次想驗證</h3>
-          <p class="a-question">{d.experiment.question}</p>
+          <p class="h-note-q"><span>{d.experiment.question}</span></p>
         </>}
       </div>
       <div>
@@ -168,9 +172,9 @@ const go = buy ? outbound(buy.url, brand) : null;
   </section>
 
   {d.experiment && (
-    <section class="a-sec" id="lab">
+    <section class="p-sec" id="lab">
       <div class="a-shell">
-        <header class="a-sec-hd"><h2>實驗筆記</h2><p>按日期記，新的在上面{testing && '・用完才下結論'}</p></header>
+        <header class="h-hd"><h2>實驗筆記</h2><p>按日期記，新的在上面{!used && '・還沒開始用'}</p></header>
         <div class="a-lab">
           <div class="a-watch">
             <h3>要觀察的事</h3>
@@ -179,7 +183,7 @@ const go = buy ? outbound(buy.url, brand) : null;
           <ol class="a-log">
             {log.map((e) => (
               <li class={`a-log-${e.kind}`}>
-                <p class="a-log-meta"><time datetime={ymd(e.date)}>{ymd(e.date)}</time> <span class="a-chip">{dayOf(e.date) ? `第 ${dayOf(e.date)} 天` : LOG_KINDS[e.kind]}</span></p>
+                <p class="a-log-meta"><time datetime={ymd(e.date)}>{ymd(e.date)}</time> <span class="h-mark">{dayOf(e.date) ? `第 ${dayOf(e.date)} 天` : LOG_KINDS[e.kind]}</span></p>
                 <h3>{e.title}</h3>
                 <p>{e.note}</p>
                 {e.refs.length > 0 && <p class="a-log-refs">資料：{e.refs.map((r, i) => <>{i > 0 && '・'}<a href={r.url} target="_blank" rel="nofollow noopener">{r.title}</a></>)}</p>}
@@ -192,17 +196,17 @@ const go = buy ? outbound(buy.url, brand) : null;
   )}
 
   {(d.fitFor.length > 0 || d.notFitFor.length > 0 || d.cons.length > 0) && (
-  <section class="a-sec" id="fit">
-    <div class="a-shell a-fit">
-      {d.fitFor.length > 0 && <div>
+  <section class="p-sec" id="fit">
+    <div class="a-shell fits">
+      {d.fitFor.length > 0 && <div class="fit fit-yes">
         <h3>{testing ? '官網說適合…' : '適合你，如果你是…'}</h3>
         <ul>{d.fitFor.map((x) => <li>{x}</li>)}</ul>
       </div>}
-      <div>
+      <div class="fit fit-no">
         <h3>{testing ? '開始前就知道的限制' : '先想一下，如果你是…'}</h3>
         <ul>
           {d.notFitFor.map((x) => <li>{x}</li>)}
-          {d.cons.map((c) => <li>{c.kind && <><span class="a-chip">{CON_KINDS[c.kind]}</span> </>}{c.text}</li>)}
+          {d.cons.map((c) => <li>{c.kind && <><span class="h-mark">{CON_KINDS[c.kind]}</span> </>}{c.text}</li>)}
         </ul>
       </div>
     </div>
@@ -210,70 +214,60 @@ const go = buy ? outbound(buy.url, brand) : null;
   )}
 
   {hasCompare && (
-    <section class="a-sec a-band a-band-butter" id="compare">
+    <section class="band band-butter" id="compare">
       <div class="a-shell">
-        <header class="a-sec-hd"><h2>跟另外兩組差在哪</h2>{comparisons[0] && <p><a href={path.comparison(comparisons[0].id)}>看完整比較表 →</a></p>}</header>
+        <header class="h-hd"><h2>跟另外兩組差在哪</h2>{comparisons[0] && <p><a href={path.comparison(comparisons[0].id)}>看完整比較表 →</a></p>}</header>
         <p>想看另外兩組的組合內容、瓶數和平均單價，直接看比較表。</p>
       </div>
     </section>
   )}
 
-  <div class="a-shell">
-    {d.experiment && (
-      <section class="block prose" id="notes">
-        <Content />
-      </section>
-    )}
+  {d.experiment && <section class="a-shell prose prose-solo" id="notes"><Content /></section>}
 
-    {d.specs.length > 0 && (
-      <section class="block" id="specs">
-        <h2>{testing ? '規格與成分' : '規格與效期'}</h2>
-        <div class="table-wrap">
-          <table class="data">
-            <tbody>{d.specs.map((s) => <tr><th scope="row">{s.label}</th><td>{s.value}</td></tr>)}</tbody>
-          </table>
-        </div>
-        <p class="muted small">取自品牌官網規格說明。</p>
-      </section>
-    )}
-
-    {d.media.length > 0 && (
-      <section class="block" id="media">
-        <h2>影音</h2>
-        <ul class="media-list">
-          {d.media.map((m) => <li><span class="tag">{MEDIA_LABEL[m.platform]}</span> <a href={m.url} target="_blank" rel="noopener">{m.title}</a></li>)}
-        </ul>
-      </section>
-    )}
-
-    <Faq items={d.faq} title="大家都在問" />
-
-    {competitors.length > 0 && (
-      <section class="block">
-        <h2>你可能也喜歡</h2>
-        <div class="grid cards">{competitors.map((p) => <ProductCard product={p} />)}</div>
-      </section>
-    )}
-
-    {needs.length > 0 && (
-      <section class="block">
-        <h2>相關需求</h2>
-        <ul class="chips">{needs.map((n) => <li><a href={path.need(n.id)}>{n.data.name}</a></li>)}</ul>
-      </section>
-    )}
-
-    <Sources items={d.sources} />
-
-    <section class="block" id="changelog">
-      <h2>更新紀錄</h2>
-      <ul class="changelog">
-        {[...d.changelog].sort((a, b) => +b.date - +a.date).map((c) => (
-          <li><time datetime={ymd(c.date)}>{ymd(c.date)}</time>　{c.note}</li>
-        ))}
-      </ul>
-      <p class="muted small">首次發布 {ymd(d.publishedAt)}・最後更新 {ymd(d.updatedAt)}</p>
+  {d.specs.length > 0 && (
+    <section class="a-shell block" id="specs">
+      <h2>{testing ? '規格與成分' : '規格與效期'}</h2>
+      <dl class="specs">{d.specs.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
+      <p class="muted small">取自品牌官網規格說明。</p>
     </section>
-  </div>
+  )}
+
+  {d.media.length > 0 && (
+    <section class="a-shell block" id="media">
+      <h2>影音</h2>
+      <ul class="media-list">
+        {d.media.map((m) => <li><span class="h-mark">{MEDIA_LABEL[m.platform]}</span> <a href={m.url} target="_blank" rel="noopener">{m.title}</a></li>)}
+      </ul>
+    </section>
+  )}
+
+  <Faq items={d.faq} title="大家都在問" />
+
+  {competitors.length > 0 && (
+    <section class="a-shell block">
+      <h2>你可能也喜歡</h2>
+      <div class="cards">{competitors.map((p) => <ProductCard product={p} />)}</div>
+    </section>
+  )}
+
+  {needs.length > 0 && (
+    <section class="a-shell block">
+      <h2>相關需求</h2>
+      <ul class="links">{needs.map((n) => <li><a href={path.need(n.id)}>{n.data.name}</a></li>)}</ul>
+    </section>
+  )}
+
+  <Sources items={d.sources} />
+
+  <section class="a-shell block" id="changelog">
+    <h2>更新紀錄</h2>
+    <ul class="changelog">
+      {[...d.changelog].sort((a, b) => +b.date - +a.date).map((c) => (
+        <li><time datetime={ymd(c.date)}>{ymd(c.date)}</time>　{c.note}</li>
+      ))}
+    </ul>
+    <p class="muted small">首次發布 {ymd(d.publishedAt)}・最後更新 {ymd(d.updatedAt)}</p>
+  </section>
 
   {d.price && buy && (
     <div class="a-sticky">
@@ -283,18 +277,5 @@ const go = buy ? outbound(buy.url, brand) : null;
       </div>
     </div>
   )}
-  <script>
-    // 點購買按鈕送 GA 事件 buy_click（產品、品牌、位置、是否聯盟連結）。選品 SOP 用它判斷哪些產品真的有人想買。
-    // 開發建置沒有載入 GA，gtag 不存在時什麼都不做。
-    for (const a of document.querySelectorAll<HTMLAnchorElement>('[data-out]')) {
-      a.addEventListener('click', () => {
-        const g = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
-        g?.('event', 'buy_click', {
-          product_id: a.dataset.out, brand_id: a.dataset.brand, placement: a.dataset.place,
-          affiliate: a.rel.includes('sponsored') ? 'yes' : 'no',
-          transport_type: 'beacon',
-        });
-      });
-    }
-  </script>
+  <script>import '../../lib/buy-click';</script>
 </Base>

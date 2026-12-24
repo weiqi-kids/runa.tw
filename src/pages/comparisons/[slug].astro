@@ -1,6 +1,9 @@
 ---
 import { getEntries, getEntry, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Singles from '../../components/Singles.astro';
+import { singlesFor } from '../../lib/singles';
 import Answer from '../../components/Answer.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
@@ -19,8 +22,8 @@ const columns = [
   ...d.externals.map((e) => ({ name: e.name, href: null as string | null })),
 ];
 const picks = await Promise.all(d.pickIf.map(async (p) => {
-  if (p.product) { const e = await getEntry(p.product); return { if: p.if, name: e.data.name, href: path.product(e.id) as string | null }; }
-  return { if: p.if, name: d.externals.find((x) => x.id === p.external)!.name, href: null as string | null };
+  if (p.product) { const e = await getEntry(p.product); return { if: p.if, name: e.data.name, href: path.product(e.id) as string | null, ended: !!e.data.endedAt }; }
+  return { if: p.if, name: d.externals.find((x) => x.id === p.external)!.name, href: null as string | null, ended: false };
 }));
 const category = products[0] ? await getEntry(products[0].data.category) : null;
 
@@ -44,17 +47,17 @@ if (d.faq.length) jsonLd.push({
 ---
 <Base title={d.title} description={d.answer} draft={isDraft(cmp)} jsonLd={jsonLd}
   crumbs={[{ name: '產品比較', path: '/comparisons/' }, { name: d.title, path: path.comparison(cmp.id) }]}>
-  <article class="shell">
-    <header class="page-hd">
-      <p class="kicker">{category && <><a href={path.category(category.id)}>{category.data.name}</a>・</>}比較</p>
-      <h1>{d.title}</h1>
-    </header>
+  <article>
+    <PageHead title={d.title}>
+      <Fragment slot="kicker">{category && <><a href={path.category(category.id)}>{category.data.name}</a>・</>}比較</Fragment>
+    </PageHead>
     <Answer text={d.answer} updatedAt={d.updatedAt} sources={d.sources.length} label="直接回答" />
 
-    <section class="block">
+    <section class="shell block">
       <h2>逐項比較</h2>
-      <div class="table-wrap">
-        <table class="data cmp">
+      {columns.length > 2 && <p class="cmp-hint">表格可以左右滑，看完 {columns.length} 項</p>}
+      <div class="table-wrap" tabindex="0" role="region" aria-label="逐項比較表">
+        <table class:list={['data', 'cmp', `cmp-${columns.length}`]}>
           <thead>
             <tr>
               <th scope="col">項目</th>
@@ -74,16 +77,18 @@ if (d.faq.length) jsonLd.push({
       <p class="muted small">底色標示該項較佳者；沒有標示代表差異不足以分出高下，或取決於個人需求。</p>
     </section>
 
-    <section class="block">
+    {singlesFor(products).map((b) => <Singles brandId={b} place="comparison-singles" />)}
+
+    <section class="shell pick-if">
       <h2>如果你是……</h2>
-      <ul class="pick-if">
+      <ul>
         {picks.map((p) => (
-          <li><span>{p.if}</span><span aria-hidden="true">→</span>{p.href ? <a href={p.href}>{p.name}</a> : <strong>{p.name}</strong>}</li>
+          <li><p>{p.if}</p><p><span aria-hidden="true">→</span> {p.href ? <a href={p.href}>{p.name}</a> : <strong>{p.name}</strong>}{p.ended && '（已下架）'}</p></li>
         ))}
       </ul>
     </section>
 
-    <section class="block prose"><Content /></section>
+    {cmp.body?.trim() && <section class="shell prose prose-solo"><Content /></section>}
     <Faq items={d.faq} />
     <Sources items={d.sources} />
   </article>

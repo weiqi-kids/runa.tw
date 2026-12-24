@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
 const yes = [
   '能清楚說出「適合誰」與「不適合誰」',
   '資訊公開：官網有完整的組合內容或規格',
@@ -13,15 +14,15 @@ const no = [
 ---
 <Base title="評選標準" description="什麼樣的產品會進入月奈創角的嚴選，什麼不會。"
   crumbs={[{ name: '關於', path: '/about/' }, { name: '評選標準', path: '/about/criteria/' }]}>
-  <article class="shell">
-    <header class="page-hd"><p class="kicker">關於</p><h1>評選標準</h1></header>
-    <section class="block two">
+  <article>
+    <PageHead title="評選標準" img={{ src: '/images/home/about-criteria.webp', w: 743, h: 716 }}><Fragment slot="kicker"><a href="/about/">關於</a></Fragment></PageHead>
+    <section class="shell fits">
       <div class="fit fit-yes"><h2>會入選</h2><ul>{yes.map((x) => <li>{x}</li>)}</ul></div>
       <div class="fit fit-no"><h2>不會入選</h2><ul>{no.map((x) => <li>{x}</li>)}</ul></div>
     </section>
-    <section class="block prose">
+    <section class="band band-butter"><div class="shell">
       <h2>嚴選標籤的意思</h2>
-      <ul>
+      <ul class="terms">
         <li><strong>最新嚴選</strong>：近期新增的產品。</li>
         <li><strong>本月嚴選</strong>：本月份值得優先看的產品。</li>
         <li><strong>編輯嚴選</strong>：編輯認為在該品類最不容易選錯的產品。</li>
@@ -29,6 +30,6 @@ const no = [
         <li><strong>冷門好物</strong>：知名度低但實用的產品。</li>
         <li><strong>值得關注</strong>：還在觀察、尚未下結論的產品。</li>
       </ul>
-    </section>
+    </div></section>
   </article>
 </Base>

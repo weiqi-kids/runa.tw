@@ -1,6 +1,10 @@
 ---
 import { getEntries, render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Singles from '../../components/Singles.astro';
+import { singlesFor } from '../../lib/singles';
+import { TOPIC_PHOTO } from '../../lib/showcase';
 import Answer from '../../components/Answer.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
@@ -12,7 +16,8 @@ export async function getStaticPaths() {
 }
 const { guide } = Astro.props as { guide: CollectionEntry<'guides'> };
 const d = guide.data;
-const { Content } = await render(guide);
+const { Content, headings } = await render(guide);
+const toc = headings.filter((h) => h.depth === 2);
 const products = await getEntries(d.products);
 const categories = await getEntries(d.categories);
 const brands = new Map((await all('brands')).map((b) => [b.id, b.data.name]));
@@ -45,30 +50,41 @@ if (d.faq.length) jsonLd.push({
 ---
 <Base title={d.title} description={d.answer} draft={isDraft(guide)} jsonLd={jsonLd}
   crumbs={[{ name: '指南', path: '/guides/' }, { name: d.title, path: path.guide(guide.id) }]}>
-  <article class="shell">
-    <header class="page-hd">
-      <p class="kicker">{d.kind}{categories.map((c) => <>・<a href={path.category(c.id)}>{c.data.name}</a></>)}</p>
-      <h1>{d.title}</h1>
-    </header>
+  <article>
+    <PageHead title={d.title} img={topic && { src: TOPIC_PHOTO[topic.id], w: 600, h: 600 }} cap={topic?.name} capHref={topic && `/guides/#${topic.id}`}>
+      <Fragment slot="kicker">{d.kind}{categories.map((c) => <>・<a href={path.category(c.id)}>{c.data.name}</a></>)}</Fragment>
+    </PageHead>
     <Answer text={d.answer} updatedAt={d.updatedAt} sources={d.sources.length} />
-    <section class="block prose"><Content /></section>
+    <div class="shell read">
+      {toc.length > 2 && (
+        <nav class="toc" aria-label="本頁內容">
+          <details>
+            <summary>這一頁寫了什麼</summary>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </details>
+        </nav>
+      )}
+      <section class="prose"><Content /></section>
+    </div>
+    {topic?.id === 'clinic' && <p class="shell h-credit pg-credit">頁首照片：<a href="https://commons.wikimedia.org/wiki/File:CO2_Laser_Resurfacing_Treatment_Performed_on_Facial_Skin.jpg" rel="nofollow noopener" target="_blank">BalikianFacialPlasticSurgery</a>，CC BY 4.0，有裁切與調亮</p>}
     {products.length > 0 && (
-      <section class="block">
+      <section class="shell block">
         <h2>本文提到的產品</h2>
-        <div class="grid cards">{products.map((p) => <ProductCard product={p} brand={brands.get(p.data.brand.id)} />)}</div>
+        <div class="cards">{products.map((p) => <ProductCard product={p} brand={brands.get(p.data.brand.id)} />)}</div>
       </section>
     )}
+    {singlesFor(products).map((b) => <Singles brandId={b} place="guide-singles" />)}
     <Faq items={d.faq} />
     {topic && (relatedGuides.length > 0 || relatedComparisons.length > 0) && (
-      <section class="block">
+      <section class="shell block">
         <h2>同主題還可以看：{topic.name}</h2>
-        <ul class="guide-list">
+        <ul class="guide-list gl-two">
           {relatedGuides.map((g) => (
             <li><a href={path.guide(g.id)}><strong>{g.data.title}</strong></a>
               <p>{g.data.answer}</p></li>
           ))}
           {relatedComparisons.map((c) => (
-            <li><span class="a-chip">比較</span> <a href={path.comparison(c.id)}><strong>{c.data.title}</strong></a>
+            <li><a href={path.comparison(c.id)}><span class="h-mark">比較</span><strong>{c.data.title}</strong></a>
               <p>{c.data.answer}</p></li>
           ))}
         </ul>
@@ -76,4 +92,6 @@ if (d.faq.length) jsonLd.push({
     )}
     <Sources items={d.sources} />
   </article>
+  {/* 寬螢幕放得下，目錄直接攤開 */}
+  <script is:inline>if (matchMedia('(min-width: 1100px)').matches) document.querySelectorAll('.toc details').forEach((d) => { d.open = true; });</script>
 </Base>

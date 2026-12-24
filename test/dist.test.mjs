@@ -128,3 +128,26 @@ test('正式建置：每篇 published 指南都掛在某個主題底下（/guide
     if (!drafts.has(p)) assert.ok(html.includes(`href="${p}"`), `${p} 沒有掛在 TOPICS（src/lib/site.ts）的任何主題，/guides/ 找不到`);
   }
 });
+
+test('沒有使用紀錄就不寫成用過（頁面、JSON-LD、llms 檔）', async () => {
+  // 全站沒有任何一筆 observe／result 筆記時才檢查；開始有使用紀錄後，由寫的人自己對照
+  const base = path.resolve('src/content/products');
+  const all = await Promise.all((await readdir(base)).filter((n) => n.endsWith('.md')).map((f) => readFile(path.join(base, f), 'utf-8')));
+  if (all.some((t) => /^\s+kind:\s*(?:observe|result)\s*$/m.test(t))) return;
+  const words = ['月奈的結論', '月奈實測', '月奈已實測', '月奈自己試', '月奈正在用', '月奈正在實驗', '用完才下結論', '月奈推薦'];
+  const walk = async (dir) => (await Promise.all((await readdir(dir, { withFileTypes: true })).map((d) => {
+    const p = path.join(dir, d.name);
+    return d.isDirectory() ? walk(p) : /\.(html|txt|json)$/.test(d.name) ? [p] : [];
+  }))).flat();
+  for (const f of await walk(DIST)) {
+    const text = await readFile(f, 'utf-8');
+    for (const w of words) assert.ok(!text.includes(w), `${path.relative(DIST, f)} 出現「${w}」`);
+  }
+});
+
+test('已下架的產品頁有官網單賣的單瓶，連結帶 sponsored', async () => {
+  const html = await read('products/korena-caviar-5-piece-set/index.html');
+  const links = [...html.matchAll(/<a class="sg-go"[^>]*>/g)].map((m) => m[0]);
+  assert.equal(links.length, 3);
+  for (const a of links) { assert.match(a, /rel="sponsored noopener"/); assert.match(a, /tourl=https%3A%2F%2Fwww\.korena\.tw%2Fproducts%2F/); }
+});

@@ -84,4 +84,4 @@ updatedAt: 2026-10-03
 
 ## 月奈怎麼看
 
-月奈正在用修修瓶做 8 週實驗，紀錄在[修修瓶的實驗筆記](/products/bffect-tranexamic-acid-2-whitening-serum/#lab)。寶拉珍選與理膚寶水本站沒有實測，表格內容全部取自各官網。
+月奈準備用修修瓶做 8 週實驗，目前還沒開始用，開始前的功課寫在[修修瓶的實驗筆記](/products/bffect-tranexamic-acid-2-whitening-serum/#lab)。三瓶本站都還沒有使用紀錄，表格內容全部取自各官網。

@@ -40,15 +40,15 @@ const media = z.object({
   // VideoObject 的必填欄位。沒有就不輸出結構化資料，但頁面照樣顯示連結。
   uploadDate: date.optional(),
   thumbnail: z.string().url().optional(),
-  // 這支影片在證明什麼：實測、開箱、長期使用……
+  // 這支影片在證明什麼：開箱、長期使用……
   kind: z.enum(['review', 'unboxing', 'test', 'long-term', 'short']).default('review'),
 });
 
-// 研究進度。網站是月奈的研究筆記：產品可以在「實驗中」就公開，邊用邊記，用完才下結論。
+// 研究進度。網站是月奈的研究筆記：產品可以在「實驗中」就公開，開始用之後按日期記。
 //   testing   實驗中：已公開開箱前的功課與使用紀錄，還沒有結論（不輸出 Review 結構化資料）
-//   concluded 有結論：verdict／fitFor／notFitFor／pros／cons 都要齊
+//   concluded 已整理：依官網資料或使用紀錄整理完成（沒有使用紀錄的要寫明，不得寫成用過），verdict／fitFor／notFitFor／pros／cons 都要齊
 // 跟 status 是兩回事：status 管收錄（draft 不公開），stage 管研究做到哪。
-export const STAGES = { testing: '實驗中', concluded: '有結論' } as const;
+export const STAGES = { testing: '實驗中', concluded: '已整理' } as const;
 
 // 實驗筆記的一筆。kind：prep 開始前的功課、observe 使用中的觀察、result 結論。
 export const LOG_KINDS = { prep: '開始前', observe: '使用中', result: '結論' } as const;

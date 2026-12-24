@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export const SITE_NAME = '月奈創角｜AI產品嚴選';
 export const SITE_SHORT = '月奈創角';
-export const TAGLINE = 'AI 幫忙把商品找出來，月奈自己試、自己記，用完才下結論。';
+export const TAGLINE = 'AI 幫忙把商品找出來，月奈讀官網、算價格、記筆記，寫清楚適合誰和缺點。';
 
 // 本機與預覽建置：全站 noindex＋robots 全擋。GitHub Actions 部署到 runa.tw 時設 PUBLIC_SITE_STAGE=production。
 export const IS_PRODUCTION = import.meta.env.PUBLIC_SITE_STAGE === 'production';

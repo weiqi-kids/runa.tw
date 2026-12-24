@@ -137,4 +137,4 @@ updatedAt: 2026-12-11
 
 ## 月奈怎麼看
 
-月奈正在用 [BFFECT 修修瓶](/products/bffect-tranexamic-acid-2-whitening-serum/)做實驗：早晚擦、只留保濕和防曬，第 0、14、28、56 天同一個光線拍照。用了多久、看到什麼變化，都會按日期記在[研究筆記](/lab/)，用完再回來補這一段。
+月奈準備用 [BFFECT 修修瓶](/products/bffect-tranexamic-acid-2-whitening-serum/)做實驗：早晚擦、只留保濕和防曬，第 0、14、28、56 天同一個光線拍照。目前還沒開始用，開始前的功課在[研究筆記](/lab/)。

@@ -1,0 +1,20 @@
+---
+// 內頁共用頁首：手寫標題＋（選用）一張拍立得。照片只放跟這一頁主題對得上的。
+interface Props { title: string; lead?: string; img?: { src: string; w: number; h: number }; cap?: string; capHref?: string }
+const { title, lead, img, cap, capHref } = Astro.props;
+---
+<header class:list={['shell', 'pg-hd', { 'has-photo': !!img }]}>
+  <div>
+    <p class="kicker"><slot name="kicker" /></p>
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+  {img && (
+    <figure class="h-pola pg-photo">
+      <span class="a-tape"></span>
+      <img src={img.src} alt="" width={img.w} height={img.h} fetchpriority="high" />
+      {cap && <figcaption>{capHref ? <a href={capHref}>{cap}</a> : cap}</figcaption>}
+    </figure>
+  )}
+</header>

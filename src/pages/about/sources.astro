@@ -1,15 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
 ---
 <Base title="資料來源" description="月奈創角引用哪些資料、怎麼標示日期與出處。"
   crumbs={[{ name: '關於', path: '/about/' }, { name: '資料來源', path: '/about/sources/' }]}>
-  <article class="shell">
-    <header class="page-hd"><p class="kicker">關於</p><h1>資料來源</h1></header>
-    <section class="block prose">
+  <article>
+    <PageHead title="資料來源" img={{ src: '/images/home/about-sources.webp', w: 800, h: 530 }}><Fragment slot="kicker"><a href="/about/">關於</a></Fragment></PageHead>
+    <section class="shell prose prose-solo">
       <h2>我們引用什麼</h2>
       <ul>
         <li><strong>品牌官網</strong>：商品介紹、組合內容、規格、售價。每一筆都記下查閱日期。</li>
-        <li><strong>實測</strong>：編輯實際使用的紀錄，寫在產品頁的「月奈怎麼看」。</li>
+        <li><strong>使用紀錄</strong>：開始用了才有，按日期寫在產品頁的「實驗筆記」。沒有使用紀錄的產品，頁面寫明「依官網資料整理」。</li>
         <li><strong>影音</strong>：月奈創角的 YouTube、Instagram 影片，掛在對應的產品頁下。</li>
       </ul>
       <h2>怎麼標示</h2>

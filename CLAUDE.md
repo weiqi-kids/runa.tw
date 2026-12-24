@@ -1,6 +1,6 @@
 # runa.tw — 月奈創角｜AI產品嚴選
 
-月奈的產品研究筆記（給人看）＋給 LLM 引用的產品知識庫。產品從「實驗中」就公開，邊用邊記，用完才下結論。純靜態：Astro 7 → GitHub Pages（repo `weiqi-kids/runa.tw`，自訂網域 `runa.tw`）。
+月奈的產品研究筆記（給人看）＋給 LLM 引用的產品知識庫。產品從「實驗中」就公開，開始用之後按日期記；沒有使用紀錄的，頁面寫明依官網資料整理。純靜態：Astro 7 → GitHub Pages（repo `weiqi-kids/runa.tw`，自訂網域 `runa.tw`）。
 
 ## 收手前一定要跑
 
@@ -26,7 +26,7 @@ pnpm verify     # build → 站內連結檢查 → 測試（字級、hex、草�
 ## 資料模型
 
 `src/content.config.ts` 是唯一定義。六種 Entity：`products`（核心）、`categories`、`needs`、`comparisons`、`guides`、`brands`。
-實驗筆記掛在 `products[].experiment`／`products[].log`，不另開集合；`/lab/`（研究筆記）是彙整頁：實驗中的在上、有結論的在下。
+實驗筆記掛在 `products[].experiment`／`products[].log`，不另開集合；`/lab/`（研究筆記）是彙整頁：實驗中的在上、整理好的在下。
 影音掛在 `products[].media`，不另開集合；`/media/` 只是彙整頁。
 嚴選分區（最新、本月、編輯、黑科技、冷門好物、值得關注）是 `products[].picks` 標籤，不是獨立網址。
 指南依主題分組（`src/lib/site.ts` 的 `TOPICS`，含閱讀順序與同主題的比較頁），首頁「從問題找答案」和 `/guides/` 都照它排；新寫的指南要加進去，測試擋著。
@@ -39,8 +39,9 @@ pnpm verify     # build → 站內連結檢查 → 測試（字級、hex、草�
 3. **有結論的產品至少一項 `fitFor`、`notFitFor`、`pros`、`cons`。** schema 擋著。`cons` 可寫成 `{ text, kind }` 標性質（`no-effect`／`side-effect`／`purchase`），來源沒講清楚就寫純字串。
 4. **`status` 管公開，`stage` 管研究進度，兩者分開。**
    `status` 預設 draft：draft → noindex、無 JSON-LD、不進 sitemap／llms.txt、頁首掛「草稿・未實測」。published 必須有 `sources`。
-   `stage`：`testing`（實驗中）要有 `experiment`（想驗證什麼、觀察什麼）與至少一筆 `log`，不輸出 Review 結構化資料（測試擋著）；`concluded`（有結論，預設值）要符合第 3 條。實驗中的頁面可以 published。
+   `stage`：`testing`（實驗中）要有 `experiment`（想驗證什麼、觀察什麼）與至少一筆 `log`，不輸出 Review 結構化資料（測試擋著）；`concluded`（已整理，預設值）要符合第 3 條。實驗中的頁面可以 published。
    實驗筆記只記真的發生過的事：開始前的功課 Claude 可以從官網整理，使用中的觀察要月奈提供，不代寫。
+   **沒有使用紀錄（`log` 沒有 `observe`／`result`）就不能寫成用過**：不寫「實測」「月奈的結論」「正在用」，也不寫膚感和效果，改寫「依官網資料整理」並說明本站沒有使用紀錄（站主 2026-12-24 定案）。`test/dist.test.mjs` 擋著。
    正式站的列表頁（首頁、嚴選、品類、需求、比較列表、搜尋）只列 published（`listed()`），草稿只能用直接網址打開給站主審閱。測試擋著。
 5. **網址發出就不變。** 檔名＝slug。改名要做 301。
 6. **證據鏈：內文的事實句要標〔n〕。** 含數字、或寫「醫院／衛福部／研究／官網說」的句子，句尾標〔n〕，n 是頁尾 `sources` 第 n 筆（建置後轉成上標連結，JSON-LD 輸出 `citation`）。指南的每筆來源都要在內文被引用；查不到的事寫「沒有查到」，不編。`answer`／`faq` 不寫〔n〕。細則與例外在 `docs/選品SOP.md`「證據鏈」，`test/evidence.test.mjs` 擋著。
@@ -58,14 +59,14 @@ pnpm verify     # build → 站內連結檢查 → 測試（字級、hex、草�
 ## 聯盟行銷
 
 購買按鈕由 `src/lib/affiliate.ts` 依品牌的 `affiliate` 設定自動轉成 iChannels 推廣連結（Deep Link，不需金鑰），連結帶 `rel="sponsored"`，頁面上不另外標示「聯盟連結」（月奈 2026-10-01 決定：不像電商推薦網站）。
-產品的 `buy.url` 一律填品牌官網原始網址。官網下架的產品填 `endedAt`（查到的日期）並刪掉 `buy`：頁面不放購買按鈕與 Offer，頁首說明買不到了，首頁不再列進「我適合哪一組」。細節與 API 文件摘要在 `docs/ichannels-api.md`。
+產品的 `buy.url` 一律填品牌官網原始網址。官網下架的產品填 `endedAt`（查到的日期）並刪掉 `buy`：頁面不放購買按鈕與 Offer，頁首說明買不到了，首頁不再列進「我適合哪一組」。官網還有單賣的，寫在 `src/lib/singles.ts`（品名、容量、價格、是否售完、查詢日期），`Singles.astro` 會放在提到下架組合的頁面，連結一樣經 `outbound()`；不另建產品頁。細節與 API 文件摘要在 `docs/ichannels-api.md`。
 購買按鈕點擊送 GA 事件 `buy_click`（自訂維度 `product_id`、`brand_id`、`placement`、`affiliate`），用 `pnpm seo clicks` 看。
 
 ## 視覺方向
 
 2026-09-29 月奈選定 **A 雜誌風**：暖奶油底、莓果粉主色、奶油黃貼紙、手寫感標題（霞鶩文楷）、拍立得與貼紙拼貼。之後的頁面都沿用 `site.css` 的 `a-*` 元件，不另起風格。
-首頁與關於頁是手帳跨頁排版（`h-*`、`ab-*`）：粗黑框只用在收藏的產品照和比較那張紙，其他段落用拍立得、色塊、點線分段；同一頁的照片不重複。
-首頁用的裁切圖與情境照在 `public/images/home/`，原圖對照在 `src/lib/showcase.ts` 的 `CUT`（換產品圖要一起補）、主題照片在 `TOPIC_PHOTO`（新增主題要補一張）。雷射那張是 CC BY，頁面上的作者標示不能拿掉。
+全站是手帳跨頁排版（首頁 `h-*`、關於 `ab-*`、內頁共用 `pg-*`／`answer`／`band`／`split`／`cards`）：粗黑框只用在產品照和比較那張紙，其他段落用拍立得、整段底色、點線分段，不用一格一格的圓角框；同一頁的照片不重複。內頁頁首用 `PageHead.astro`。
+首頁用的裁切圖與情境照在 `public/images/home/`，原圖對照與寬高在 `src/lib/showcase.ts` 的 `CUT`、`SIZE`（換產品圖要一起補）、主題照片在 `TOPIC_PHOTO`（新增主題要補一張）。雷射那張是 CC BY，頁面上的作者標示不能拿掉。
 字型自架：`@fontsource` 套件（霞鶩文楷 TC、Noto Sans TC，OFL），不連 Google Fonts。
 用語一律台灣用法，不用「種草」這類中國用語。
 看起來要像選品網站，不像施工中的網站：沒內容的區塊、分類、選單項目直接不顯示，不寫「整理中」「帳號待設定」「尚無外部來源」；購買連結旁也不標「聯盟連結」（月奈 2026-10-01 決定）。測試擋著。

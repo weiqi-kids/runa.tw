@@ -2,6 +2,8 @@
 import { getEntries } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Share from '../components/Share.astro';
+import Singles from '../components/Singles.astro';
+import { singlesFor } from '../lib/singles';
 import { listed, path, twd, ymd, isTesting, latestLog, SITE_NAME, TAGLINE, TOPICS } from '../lib/site';
 import { showcase, cut, SOCIAL, TOPIC_PHOTO } from '../lib/showcase';
 import { PICKS, LOG_KINDS } from '../content.config';
@@ -9,7 +11,7 @@ import { PICKS, LOG_KINDS } from '../content.config';
 const { brands, products: all, pickIf: allPickIf } = await showcase();
 // 已下架的組合不再請讀者挑
 const pickIf = allPickIf.filter((p) => !p.entry.data.endedAt);
-// 實驗中的放「最近在研究」，有結論的才進 TOP 與推薦理由
+// 實驗中的放「最近在研究」，整理好的才進首頁三項
 const testing = all.filter(isTesting).sort((a, b) => +(latestLog(b.data.log)?.date ?? 0) - +(latestLog(a.data.log)?.date ?? 0));
 const products = all.filter((p) => !isTesting(p));
 const lead = testing[0];
@@ -34,11 +36,11 @@ const suggestions = [...needs.map((n) => n.data.name), ...categories.map((c) => 
 const site = Astro.site!.toString().replace(/\/$/, '');
 const firstPick = (p: (typeof products)[number]) => p.data.picks[0];
 ---
-<Base title={SITE_NAME} description={`${TAGLINE}正在研究的產品、已有結論的嚴選，每個產品都有實驗筆記、價格出處與更新紀錄。`}>
+<Base title={SITE_NAME} description={`${TAGLINE}正在研究的產品、整理好的嚴選，每個產品都有實驗筆記、價格出處與更新紀錄。`}>
   <section class="h-hero">
     <div class="a-shell h-hero-grid">
       <div class="h-title">
-        <span class="a-issue">月奈的研究筆記 ・ 2026 秋</span>
+        <span class="a-issue">月奈的研究筆記</span>
         <h1>月奈最近<br />在研究<em>這些</em></h1>
       </div>
 
@@ -46,7 +48,7 @@ const firstPick = (p: (typeof products)[number]) => p.data.picks[0];
         <figure class="h-pola h-pola-main">
           <span class="a-tape"></span>
           <a href={path.product((lead ?? products[0]).id)}><img src={heroPhoto.src} alt={(lead ?? products[0]).data.name} width={heroPhoto.w} height={heroPhoto.h} fetchpriority="high" /></a>
-          <figcaption>{lead ? '實驗中' : '有結論了'} ✦ {brands.get((lead ?? products[0]).data.brand.id)?.split(' ')[0]}</figcaption>
+          <figcaption>{lead ? '實驗中' : '整理好了'} ✦ {brands.get((lead ?? products[0]).data.brand.id)?.split(' ')[0]}</figcaption>
         </figure>
         <figure class="h-pola h-pola-side" aria-hidden="true">
           <img src="/images/home/notebook.webp" alt="" width="600" height="600" />
@@ -60,12 +62,12 @@ const firstPick = (p: (typeof products)[number]) => p.data.picks[0];
           {lead.data.experiment && <p class="h-note-q"><span>{lead.data.experiment.question}</span></p>}
           {leadLog && <p class="h-note-log">{ymd(leadLog.date)}・{LOG_KINDS[leadLog.kind]}：<b>{leadLog.title}</b></p>}
           {testing.slice(1, 3).map((p) => <p class="h-note-name"><span class="a-chip a-chip-lab">實驗中</span> <a href={path.product(p.id)}>{p.data.name}</a></p>)}
-          <p class="h-note-more">還沒有結論，先看筆記　<a href="/lab/">看全部研究筆記 →</a></p>
+          <p class="h-note-more">還沒開始用的，先記功課　<a href="/lab/">看全部研究筆記 →</a></p>
         </div>
       )}
 
       <div class="h-find">
-        <p>AI 幫忙把商品找出來，月奈自己試、自己記：開始前的功課、使用中的觀察、用完的結論，都按日期寫在每一頁。</p>
+        <p>AI 幫忙把商品找出來，月奈讀官網、算價格、記筆記。適合誰、不適合誰、缺點和查詢日期，都寫在每一頁。</p>
         <form class="search" role="search" onsubmit="return false">
           <label for="q" class="sr-only">搜尋產品、品牌、需求</label>
           <input id="q" type="search" autocomplete="off" placeholder="產品、品牌、需求……" />
@@ -112,7 +114,7 @@ const firstPick = (p: (typeof products)[number]) => p.data.picks[0];
   <section class="h-top" id="top">
     <div class="a-shell">
       <header class="h-hd h-top-hd">
-        <h2>有結論的 TOP 3 <span aria-hidden="true">✦</span></h2>
+        <h2>整理好的產品 <span aria-hidden="true">✦</span></h2>
         <p>點愛心收藏，下次回來直接看　<a href="/picks/">看全部嚴選 →</a></p>
       </header>
       <div class="h-top-grid">
@@ -125,9 +127,9 @@ const firstPick = (p: (typeof products)[number]) => p.data.picks[0];
                 <button type="button" class="a-heart" aria-pressed="false" data-save={p.id} aria-label={`收藏 ${p.data.name}`}>♡</button>
               </div>
               <div class="h-item-text">
-                <p class="h-item-tag"><span class="h-no">{String(i + 1).padStart(2, '0')}</span>{firstPick(p) && <span class="h-mark">{PICKS[firstPick(p)]}</span>}{p.data.picks.includes('monthly') && <span class="h-mark h-mark-berry">本月必看</span>}</p>
+                <p class="h-item-tag"><span class="h-no">{String(i + 1).padStart(2, '0')}</span>{p.data.endedAt && <span class="h-mark h-mark-ink">已下架</span>}{firstPick(p) && <span class="h-mark">{PICKS[firstPick(p)]}</span>}{p.data.picks.includes('monthly') && <span class="h-mark h-mark-berry">本月必看</span>}</p>
                 <h3><a href={path.product(p.id)}>{p.data.name}</a></h3>
-                {p.data.price && <p class="h-price"><b>{twd(p.data.price.amount)}</b> <span>{p.data.endedAt ? '已下架・當時活動價' : '官網價'}・{ymd(p.data.price.asOf)}</span></p>}
+                {p.data.price && <p class="h-price"><b>{twd(p.data.price.amount)}</b> <span>{p.data.endedAt ? '當時活動價' : '官網價'}・{ymd(p.data.price.asOf)}</span></p>}
                 <p class="h-verdict">{p.data.verdict}</p>
               </div>
             </article>
@@ -137,6 +139,8 @@ const firstPick = (p: (typeof products)[number]) => p.data.picks[0];
       <p class="h-credit">產品圖：{[...new Set(products.slice(0, 3).map((p) => brands.get(p.data.brand.id)))].join('、')} 品牌素材</p>
     </div>
   </section>
+
+  {singlesFor(products.slice(0, 3)).map((b) => <Singles brandId={b} place="home-singles" />)}
 
   {pickIf.length > 0 && (
     <section class="h-who" id="who">
@@ -152,7 +156,7 @@ const firstPick = (p: (typeof products)[number]) => p.data.picks[0];
               <p class="h-who-q">「{p.if}」</p>
               <p class="h-who-a"><span aria-hidden="true">→</span> <a href={path.product(p.entry.id)}>{p.entry.data.name}</a></p>
               <details id={`reason-${p.entry.id}`}>
-                <summary>月奈的結論</summary>
+                <summary>依官網資料整理</summary>
                 <p>{p.entry.data.whySelected}</p>
               </details>
             </li>

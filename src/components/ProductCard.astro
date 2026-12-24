@@ -1,25 +1,32 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { path, twd, isDraft, isTesting, latestLog, ymd } from '../lib/site';
+import { cut } from '../lib/showcase';
 import { PICKS } from '../content.config';
 interface Props { product: CollectionEntry<'products'>; brand?: string }
 const { product, brand } = Astro.props;
 const d = product.data;
+const img = cut(d.image);
 ---
 <article class="pcard">
   <a class="pcard-link" href={path.product(product.id)}>
-    <img class="pcard-img" src={d.image ?? '/images/korena/mood-gold.jpg'} alt={d.name} loading="lazy" width="480" height="480" />
+    <img class:list={['pcard-img', { 'has-words': img.src.includes('mood-gold') }]} src={img.src} alt={d.name} loading="lazy" width={img.w} height={img.h} />
     <div class="pcard-body">
-      <p class="pcard-tags">
-        {d.picks.map((p) => <span class="tag">{PICKS[p]}</span>)}
-        {isTesting(product) && <span class="tag tag-lab">實驗中</span>}
-        {isDraft(product) && <span class="tag tag-draft">未實測</span>}
-      </p>
-      {brand && <p class="pcard-brand">{brand}</p>}
-      <h3 class="pcard-name">{d.name}</h3>
-      <p class="pcard-verdict">{d.verdict}</p>
-      {isTesting(product) && latestLog(d.log) && <p class="a-log-latest">最新筆記 {ymd(latestLog(d.log)!.date)}：<b>{latestLog(d.log)!.title}</b></p>}
-      {d.price && <p class="pcard-price">{twd(d.price.amount)} <span class="muted">（{d.price.asOf.toISOString().slice(0, 10)} {d.endedAt ? '活動價，已下架' : '官網'}）</span></p>}
+      <div class="pcard-hd">
+        <p class="pcard-tags">
+          {d.endedAt && <span class="tag tag-end">已下架</span>}
+          {isTesting(product) && <span class="tag tag-lab">實驗中</span>}
+          {isDraft(product) && <span class="tag tag-draft">未實測</span>}
+          {d.picks.map((p) => <span class="tag">{PICKS[p]}</span>)}
+        </p>
+        {brand && <p class="pcard-brand">{brand}</p>}
+        <h3 class="pcard-name">{d.name}</h3>
+        {d.price && <p class="pcard-price">{twd(d.price.amount)} <span class="muted">{ymd(d.price.asOf)} {d.endedAt ? '活動價' : '官網價'}</span></p>}
+      </div>
+      <div class="pcard-more">
+        <p>{d.verdict}</p>
+        {isTesting(product) && latestLog(d.log) && <p class="a-log-latest">最新筆記 {ymd(latestLog(d.log)!.date)}：<b>{latestLog(d.log)!.title}</b></p>}
+      </div>
     </div>
   </a>
 </article>

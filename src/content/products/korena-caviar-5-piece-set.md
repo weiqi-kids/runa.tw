@@ -5,23 +5,22 @@ brand: korena
 category: anti-aging-skincare-sets
 needs: [first-try-skincare]
 picks: []
-image: /images/korena/mood-gold.jpg
-gallery: [/images/korena/promo.jpg]
-verdict: 四千出頭，就能把 KORENA 招牌魚子精華和煥顏露一起帶回家——第一次認識這個品牌，最沒負擔的一組。
-whySelected: 想試頂奢保養又怕踩雷？這組只放品牌最具代表性的兩瓶正裝，再送手鏡與面膜體驗組，用最小的份量確認它適不適合你。
+image: /images/korena/set-5-items.webp
+verdict: 依官網資料整理：三組裡售價最低，正裝是魚子金萃精華 50ml 和煥顏露 120ml，沒有晚霜。本站沒有使用紀錄。
+whySelected: 官網活動頁把它標成「入門首選」。正裝只有精華和煥顏露兩瓶，另附手鏡與面膜體驗組 ×2，是秋季活動三組裡品項最少、總價最低的一組。
 fitFor:
   - 第一次試 KORENA 的人
   - 想先從精華開始、慢慢建立保養流程的人
-  - 想送自己一份小奢華的人
+  - 不需要晚霜的人
 notFitFor:
   - 已經確定會回購、想要每瓶最划算的人（看 17 件組）
 highlights:
-  - 魚子金萃精華 50ml：品牌招牌
-  - 魚子金萃煥顏露 120ml：早晚都能用
+  - 魚子金萃精華 50ml
+  - 魚子金萃煥顏露 120ml
   - 加贈品牌手鏡、面膜體驗組 ×2
 pros:
   - 三組裡入手門檻最低
-  - 兩瓶都是正裝，不是試用包
+  - 精華與煥顏露都是正裝容量
 cons:
   - 不含小藍鑽晚霜，想要完整早晚流程要選 11 件組
 specs:
@@ -48,6 +47,18 @@ sources:
     url: https://www.korena.tw/products/korena-1010autumn-5sale
     publisher: KORENA 官網
     accessedAt: 2026-09-29
+  - title: 璀璨時空魚子金萃精華 50ml
+    url: https://www.korena.tw/products/eclat-dor-truffle-gold-essence-1r
+    publisher: KORENA 官網
+    accessedAt: 2026-12-24
+  - title: 璀璨時空小藍鑽晚霜 50ml
+    url: https://www.korena.tw/products/radiant-caviar-truffle-gold-eternal-creamr
+    publisher: KORENA 官網
+    accessedAt: 2026-12-24
+  - title: 璀璨時空魚子金萃煥顏露 120ml
+    url: https://www.korena.tw/products/truffle-gold-tonerr
+    publisher: KORENA 官網
+    accessedAt: 2026-12-24
 publishedAt: 2026-09-29
 updatedAt: 2026-12-24
 changelog:
@@ -59,19 +70,19 @@ changelog:
     note: 補內鏈，連到保養品組合怎麼挑指南。
   - date: 2026-12-24
     note: 官網已下架這一組，撤下購買按鈕與折扣碼。
+  - date: 2026-12-24
+    note: 說明改成依官網資料整理，補上官網單賣的精華、晚霜、煥顏露與查詢當天的價格。
 ---
 
-## 月奈怎麼看
+## 依官網資料整理
 
-這組適合還不確定喜不喜歡的人。只有兩瓶正裝，用完一輪就知道膚感、味道、吸收速度合不合，不合也不心疼。平均下來一瓶的價錢和中間那一組差不多，所以選它的理由是總額最低、手上留的庫存最少，並不是單價比較便宜。
+以下整理自 KORENA 官網的組合內容、規格與售價，本站沒有使用紀錄，所以不寫膚感和效果。〔1〕
 
-試用的順序建議一次只加一樣：先單用精華一週，沒有不舒服再接上煥顏露，面膜體驗組留到兩瓶都順手了再開。這個節奏跟[第一次試新的保養品牌](/needs/first-try-skincare/)寫的一致。
+兩瓶正裝平均約 NT$2,190，跟 11 件組的約 NT$2,193 幾乎一樣；選這一組的理由是總價最低、瓶數最少，不是單瓶比較便宜。〔1〕
 
-缺口也很明確：沒有晚霜，沒有面膜禮盒和化妝包，送人拿不太出手。想要完整的早晚流程，看[11 件組](/products/korena-classic-11-piece-set/)；已經愛用、想把單瓶壓到最低，看[17 件組](/products/korena-luxe-17-piece-set/)。逐項對照放在[比較表](/comparisons/korena-5-vs-11-vs-17-piece-set/)，算划不划算的步驟整理在[保養品組合怎麼挑](/guides/how-to-read-skincare-bundle/)。
+缺的是晚霜，也沒有面膜禮盒和化妝包。要精華、晚霜、煥顏露三樣都有，當時的選項是[11 件組](/products/korena-classic-11-piece-set/)；兩個人分、想把單瓶壓低，是[17 件組](/products/korena-luxe-17-piece-set/)。逐項對照放在[比較表](/comparisons/korena-5-vs-11-vs-17-piece-set/)，算划不划算的步驟整理在[保養品組合怎麼挑](/guides/how-to-read-skincare-bundle/)。〔1〕
 
-另外有個算法上的小事實：折扣碼是固定金額，不分組別，所以組合越小，折掉的比例越大。折完以後，這一組平均一瓶比中間那組還便宜一點。活動價和折扣碼都會到期，下單前以官網結帳頁為準。兩瓶的效期離現在還有一年左右，對一個人來說不用趕著用完。
-
-升級要多付多少，也可以先抓個概念：往上一級，多付兩千出頭，換到的正裝只多一瓶晚霜；一路跳到最大組，多付五千多，多出五瓶正裝。想要的如果只是再多一瓶，不必為了贈品升級。
+第一次用新的品牌，一次只加一樣，做法見[第一次試新的保養品牌](/needs/first-try-skincare/)。
 
 ## 官網怎麼介紹
 

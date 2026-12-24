@@ -5,23 +5,22 @@ brand: korena
 category: anti-aging-skincare-sets
 needs: [first-try-skincare]
 picks: [editor]
-image: /images/korena/promo.jpg
-gallery: [/images/korena/mood-gold.jpg]
-verdict: 精華、晚霜、煥顏露一次到齊，早晚完整保養流程最划算的入口——官網標示「最多人買」的一組。
-whySelected: 想要完整的早晚保養，這組是三件招牌全到齊的最小組合；另外附面膜禮盒、10ml 旅行瓶精華和化妝包，送禮也拿得出手。
+image: /images/korena/set-11-items.webp
+verdict: 依官網資料整理：精華、晚霜、煥顏露各一瓶正裝都有的最小組合，官網活動頁標示「最多人買」。本站沒有使用紀錄。
+whySelected: 秋季活動三組裡，正裝同時有精華、晚霜、煥顏露的最小組合，另附面膜禮盒、10ml 旅行瓶精華和化妝包。
 fitFor:
-  - 想一次建立完整早晚保養流程的人
-  - 要送禮、需要有質感包裝的人
+  - 精華、晚霜、煥顏露三樣都要，一個人用的人
+  - 要送禮、想要面膜禮盒與化妝包的人
   - 常出差、需要旅行瓶的人
 notFitFor:
-  - 只想先小量試用的人（看 5 入組）
+  - 只想先少量試的人（看 5 入組）
 highlights:
-  - 三大招牌正裝：魚子金萃精華 50ml、小藍鑽晚霜 50ml、魚子金萃煥顏露 120ml
+  - 正裝三瓶：魚子金萃精華 50ml、小藍鑽晚霜 50ml、魚子金萃煥顏露 120ml
   - 精美面膜禮盒（面膜 ×3＋5ml 修護乳 ×3）
   - 10ml 魚子精華旅行瓶、化妝包、品牌手鏡、面膜體驗組 ×2
 pros:
-  - 早晚流程一次到齊
-  - 贈品豐富，包裝適合送禮
+  - 三種正裝都有
+  - 贈品比 5 入組多面膜禮盒、旅行瓶精華和化妝包
 cons:
   - 正裝效期至 2027 年 10 月，建議開封後規律使用
 specs:
@@ -48,6 +47,18 @@ sources:
     url: https://www.korena.tw/products/korena-1010autumn-11sale
     publisher: KORENA 官網
     accessedAt: 2026-09-29
+  - title: 璀璨時空魚子金萃精華 50ml
+    url: https://www.korena.tw/products/eclat-dor-truffle-gold-essence-1r
+    publisher: KORENA 官網
+    accessedAt: 2026-12-24
+  - title: 璀璨時空小藍鑽晚霜 50ml
+    url: https://www.korena.tw/products/radiant-caviar-truffle-gold-eternal-creamr
+    publisher: KORENA 官網
+    accessedAt: 2026-12-24
+  - title: 璀璨時空魚子金萃煥顏露 120ml
+    url: https://www.korena.tw/products/truffle-gold-tonerr
+    publisher: KORENA 官網
+    accessedAt: 2026-12-24
 publishedAt: 2026-09-29
 updatedAt: 2026-12-24
 changelog:
@@ -59,19 +70,19 @@ changelog:
     note: 補內鏈，連到保養品組合怎麼挑指南。
   - date: 2026-12-24
     note: 官網已下架這一組，撤下購買按鈕與折扣碼。
+  - date: 2026-12-24
+    note: 說明改成依官網資料整理，補上官網單賣的精華、晚霜、煥顏露與查詢當天的價格。
 ---
 
-## 月奈怎麼看
+## 依官網資料整理
 
-三大招牌正裝都在裡面的最小組合，就是這一組。一天的排法很直接：早上精華加煥顏露，晚上多一層晚霜，面膜禮盒拉長間隔當加強步驟，不用天天拆。出差旅行時帶那支小瓶的魚子精華，正裝留在家裡。
+以下整理自 KORENA 官網的組合內容、規格與售價，本站沒有使用紀錄，所以不寫膚感和效果。〔1〕
 
-比起入門組，多付的錢主要換到一瓶晚霜，另外還有面膜禮盒、旅行瓶和化妝包。如果你抽屜裡已經有一罐用得順手的晚霜，這一瓶就是重複購買，直接買[5 入組](/products/korena-caviar-5-piece-set/)比較實際。
+比起 5 入組，多付的 NT$2,200 換到一瓶晚霜，另外還有面膜禮盒、10ml 旅行瓶精華和化妝包。已經有固定在用的晚霜，這一瓶就是重複購買，[5 入組](/products/korena-caviar-5-piece-set/)比較實際。〔1〕
 
-要送人的話，這組比較像一份禮物：有化妝包、有面膜禮盒。但官網介紹說晚霜含「黃金 A 醇」，收禮的人如果沒有用 A 醇類產品的習慣，這瓶可能被放著，送之前先問一句。自己用也一樣，沒用過的人先別急著把它當作每天固定的步驟。
+官網介紹說晚霜含「黃金 A 醇」。要送人，或自己沒有用過 A 醇類產品，下單前先確認能不能用。〔1〕
 
-有折扣碼的時候，這組的單瓶價沒有優勢，折完之後平均一瓶比入門組還貴；它的價值是三樣齊全。用得完、也想要單價更低，才輪到[17 件組](/products/korena-luxe-17-piece-set/)，那一組比這組少付的差額很大，但多出的東西也多。逐項對照在[比較表](/comparisons/korena-5-vs-11-vs-17-piece-set/)，算划不划算的步驟整理在[保養品組合怎麼挑](/guides/how-to-read-skincare-bundle/)。
-
-如果拿它跟最大組比，少的是第二套招牌、第二支旅行瓶、一份面膜體驗組和粉鑽乳。覺得最大組太多、入門組太少，這組就是中間點。
+三瓶正裝平均約 NT$2,193，單瓶沒有比入門組便宜，差別在三樣齊全；單瓶最低的是[17 件組](/products/korena-luxe-17-piece-set/)。逐項對照在[比較表](/comparisons/korena-5-vs-11-vs-17-piece-set/)，算划不划算的步驟整理在[保養品組合怎麼挑](/guides/how-to-read-skincare-bundle/)。〔1〕
 
 ## 官網怎麼介紹
 

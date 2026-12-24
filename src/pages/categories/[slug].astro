@@ -1,6 +1,10 @@
 ---
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Singles from '../../components/Singles.astro';
+import { singlesFor } from '../../lib/singles';
+import { cut } from '../../lib/showcase';
 import Answer from '../../components/Answer.astro';
 import Faq from '../../components/Faq.astro';
 import Sources from '../../components/Sources.astro';
@@ -15,6 +19,8 @@ const d = category.data;
 const { Content } = await render(category);
 const products = (await listed('products')).filter((p) => p.data.category.id === category.id);
 const brands = new Map((await all('brands')).map((b) => [b.id, b.data.name]));
+// 頁首照片：這個品類第一個有圖的產品
+const photoOf = products.find((p) => p.data.image)?.data.image;
 const ids = new Set(products.map((p) => p.id));
 const comparisons = (await listed('comparisons')).filter((c) => c.data.products.some((p) => ids.has(p.id)));
 const guides = (await all('guides')).filter((g) => g.data.categories.some((c) => c.id === category.id));
@@ -34,36 +40,14 @@ if (d.faq.length) jsonLd.push({
 ---
 <Base title={`${d.name}推薦：怎麼選`} description={d.answer} draft={isDraft(category)} jsonLd={jsonLd}
   crumbs={[{ name: '找產品', path: '/categories/' }, { name: d.name, path: path.category(category.id) }]}>
-  <article class="shell">
-    <header class="page-hd">
-      <p class="kicker">{d.group}・品類</p>
-      <h1>{d.name}怎麼選？</h1>
-    </header>
+  <article>
+    <PageHead title={`${d.name}怎麼選？`} img={photoOf && cut(photoOf)}>
+      <Fragment slot="kicker">{d.group}・品類</Fragment>
+    </PageHead>
     <Answer text={d.answer} updatedAt={d.updatedAt} sources={d.sources.length} />
 
-    {d.whoNeedsIt.length > 0 && (
-      <section class="block">
-        <h2>什麼人適合買</h2>
-        <ul class="checks">{d.whoNeedsIt.map((w) => <li>{w}</li>)}</ul>
-      </section>
-    )}
-
-    <section class="block">
-      <h2>月奈創角嚴選</h2>
-      {products.length
-        ? <div class="grid cards">{products.map((p) => <ProductCard product={p} brand={brands.get(p.data.brand.id)} />)}</div>
-        : <p class="muted">這個品類的嚴選還在整理中。</p>}
-    </section>
-
-    {comparisons.length > 0 && (
-      <section class="block">
-        <h2>產品比較</h2>
-        <ul class="links">{comparisons.map((c) => <li><a href={path.comparison(c.id)}>{c.data.title}</a></li>)}</ul>
-      </section>
-    )}
-
     {d.howToChoose.length > 0 && (
-      <section class="block">
+      <section class="shell block split">
         <h2>不同需求怎麼選</h2>
         <ol class="steps">
           {d.howToChoose.map((h) => <li><strong>{h.factor}</strong><p>{h.detail}</p></li>)}
@@ -71,25 +55,46 @@ if (d.faq.length) jsonLd.push({
       </section>
     )}
 
-    {needs.length > 0 && (
-      <section class="block">
-        <h2>相關需求</h2>
-        <ul class="chips">{needs.map((n) => <li><a href={path.need(n.id)}>{n.data.name}</a></li>)}</ul>
+    {d.whoNeedsIt.length > 0 && (
+      <section class="band band-butter">
+        <div class="shell split">
+          <h2>什麼人適合買</h2>
+          <ul class="checks">{d.whoNeedsIt.map((w) => <li>{w}</li>)}</ul>
+        </div>
       </section>
     )}
 
-    <Faq items={d.faq} />
-
-    <section class="block prose">
-      <Content />
-      {guides.length > 0 && (
-        <>
-          <h2>深入分析</h2>
-          <ul class="links">{guides.map((g) => <li><a href={path.guide(g.id)}>{g.data.title}</a></li>)}</ul>
-        </>
-      )}
+    <section class="shell block">
+      <h2>月奈創角嚴選</h2>
+      {products.length
+        ? <div class="cards">{products.map((p) => <ProductCard product={p} brand={brands.get(p.data.brand.id)} />)}</div>
+        : <p class="muted">這個品類的嚴選還在整理中。</p>}
     </section>
 
+    {singlesFor(products).map((b) => <Singles brandId={b} place="category-singles" />)}
+
+    {(comparisons.length > 0 || guides.length > 0) && (
+      <section class="shell block two">
+        {comparisons.length > 0 && <div>
+          <h2>產品比較</h2>
+          <ul class="links">{comparisons.map((c) => <li><a href={path.comparison(c.id)}>{c.data.title}</a></li>)}</ul>
+        </div>}
+        {guides.length > 0 && <div>
+          <h2>深入分析</h2>
+          <ul class="links">{guides.map((g) => <li><a href={path.guide(g.id)}>{g.data.title}</a></li>)}</ul>
+        </div>}
+      </section>
+    )}
+
+    {needs.length > 0 && (
+      <section class="shell block">
+        <h2>相關需求</h2>
+        <ul class="links">{needs.map((n) => <li><a href={path.need(n.id)}>{n.data.name}</a></li>)}</ul>
+      </section>
+    )}
+
+    {category.body?.trim() && <section class="shell prose prose-solo"><Content /></section>}
+    <Faq items={d.faq} />
     <Sources items={d.sources} />
   </article>
 </Base>

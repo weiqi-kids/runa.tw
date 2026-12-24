@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
 import { listed, path } from '../../lib/site';
 const needs = await listed('needs');
 // 沒有需求頁的組別不顯示
@@ -7,18 +8,16 @@ const groups = (['情境', '族群', '送禮'] as const).map((g) => ({ name: g, 
   .filter((g) => g.items.length > 0);
 ---
 <Base title="找需求" description="從你的需求出發找產品：先說問題，再給解法與嚴選產品。" crumbs={[{ name: '找需求', path: '/needs/' }]}>
-  <div class="shell">
-    <header class="page-hd"><p class="kicker">找需求</p><h1>先說你的問題，再找產品</h1>
-      <p class="lead">不是「分類 → 商品」，而是「需求 → 問題 → 解法 → 產品」。</p></header>
-    <div class="groups">
-      {groups.map((g) => (
-        <section class="group">
-          <h2>{g.name}</h2>
-          <ul class="links">
-            {g.items.map((n) => <li><a href={path.need(n.id)}>{n.data.name}</a></li>)}
-          </ul>
-        </section>
-      ))}
-    </div>
-  </div>
+  <PageHead title="先說你的問題，再找產品" img={{ src: '/images/home/notebook.webp', w: 700, h: 704 }}
+    lead="不是「分類 → 商品」，而是「需求 → 問題 → 解法 → 產品」。"><Fragment slot="kicker">找需求</Fragment></PageHead>
+  {groups.map((g) => (
+    <section class="shell block split">
+      <h2>{g.name}</h2>
+      <ul class="guide-list">
+        {g.items.map((n) => <li><a href={path.need(n.id)}><strong>{n.data.name}</strong></a>
+          <p>{n.data.answer}</p>
+          <ol class="need-q">{n.data.problems.map((p) => <li>{p.problem}</li>)}</ol></li>)}
+      </ul>
+    </section>
+  ))}
 </Base>
