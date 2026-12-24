@@ -1,20 +1,64 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { TAGLINE } from '../../lib/site';
+import { listed, path, ymd, isTesting, latestLog, TAGLINE } from '../../lib/site';
+import { cut } from '../../lib/showcase';
+import { LOG_KINDS } from '../../content.config';
+
+// 「實驗中」長什麼樣子，直接拿站上最新一個實驗中的產品給讀者看；沒有就不顯示
+const lab = (await listed('products')).filter(isTesting)
+  .sort((a, b) => +(latestLog(b.data.log)?.date ?? 0) - +(latestLog(a.data.log)?.date ?? 0))[0];
+const photo = lab && cut(lab.data.image);
+const more = [
+  { href: '/about/method/', img: 'method', t: '選品方法', d: '我們怎麼研究一個產品' },
+  { href: '/about/criteria/', img: 'criteria', t: '評選標準', d: '什麼樣的產品會入選、什麼不會' },
+  { href: '/about/sources/', img: 'sources', t: '資料來源', d: '我們引用什麼、怎麼標示' },
+];
 ---
 <Base title="關於月奈創角" description={TAGLINE} crumbs={[{ name: '關於', path: '/about/' }]}>
-  <article class="shell">
-    <header class="page-hd"><p class="kicker">關於</p><h1>關於月奈創角</h1>
-      <p class="lead">{TAGLINE}</p></header>
-    <section class="block prose">
-      <p>月奈創角不是「AI 幫你推薦商品」。AI 很會把商品找出來，但一個商品值不值得買，要有人把官網原文讀完、把組合內容逐項列出來、把價格自己算一次、把缺點寫清楚。這是我們做的事。</p>
-      <p>這裡是月奈的研究筆記。一個產品還在試用時就會公開，頁面標「實驗中」，上面有開始前的功課和按日期記的使用紀錄；用完才寫結論。你看到的是研究的過程，不只是最後的推薦。</p>
-      <p>網站的每一個產品都是一頁持續更新的知識頁，而不是一篇寫完就不管的文章。品類頁、需求頁、比較頁都從這些產品頁長出來，所以同一個事實只寫一次、只改一處。</p>
+  <article class="ab">
+    <header class="a-shell ab-hd">
+      <div>
+        <h1>關於<br />月奈創角</h1>
+        <p class="ab-lead">{TAGLINE}</p>
+      </div>
+      <figure class="h-pola ab-hd-photo"><span class="a-tape"></span><img src="/images/home/about-desk.webp" alt="" width="1000" height="750" fetchpriority="high" /></figure>
+    </header>
+
+    <section class="ab-do">
+      <div class="a-shell">
+        <p>月奈創角不是「AI 幫你推薦商品」。AI 很會把商品找出來，但一個商品值不值得買，要有人把<mark>官網原文讀完</mark>、把<mark>組合內容逐項列出來</mark>、把<mark>價格自己算一次</mark>、把<mark>缺點寫清楚</mark>。這是我們做的事。</p>
+      </div>
     </section>
-    <div class="grid three block">
-      <a class="tile" href="/about/method/"><strong>選品方法</strong><span>我們怎麼研究一個產品</span></a>
-      <a class="tile" href="/about/criteria/"><strong>評選標準</strong><span>什麼樣的產品會入選、什麼不會</span></a>
-      <a class="tile" href="/about/sources/"><strong>資料來源</strong><span>我們引用什麼、怎麼標示</span></a>
-    </div>
+
+    <section class="a-shell ab-lab">
+      <p class="ab-lab-text">這裡是月奈的研究筆記。一個產品還在試用時就會公開，頁面標「實驗中」，上面有開始前的功課和按日期記的使用紀錄；用完才寫結論。你看到的是研究的過程，不只是最後的推薦。</p>
+      {lab && photo && (
+        <div class="ab-lab-page">
+          <figure class="h-pola"><span class="a-tape"></span><img src={photo.src} alt={lab.data.name} width={photo.w} height={photo.h} loading="lazy" /><figcaption>實驗中 ✦ {lab.data.name.split(' ')[0]}</figcaption></figure>
+          <div class="h-note">
+            <p class="h-note-name"><span class="a-chip a-chip-lab">實驗中</span> <a href={path.product(lab.id)}>{lab.data.name}</a></p>
+            <ol>{lab.data.log.slice(0, 3).map((e) => <li><time datetime={ymd(e.date)}>{ymd(e.date)}・{LOG_KINDS[e.kind]}</time>{e.title}</li>)}</ol>
+            <p class="h-note-more"><a href="/lab/">看全部研究筆記 →</a></p>
+          </div>
+        </div>
+      )}
+    </section>
+
+    <section class="ab-grow">
+      <div class="a-shell ab-grow-grid">
+        <p>網站的每一個產品都是一頁持續更新的知識頁，而不是一篇寫完就不管的文章。品類頁、需求頁、比較頁都從這些產品頁長出來，所以同一個事實只寫一次、只改一處。</p>
+        <div class="ab-tree" role="group" aria-label="產品頁與其他頁的關係">
+          <a class="ab-root" href="/products/">產品頁</a>
+          <svg viewBox="0 0 300 90" aria-hidden="true" preserveAspectRatio="none"><path d="M150 4C148 40 60 30 50 82M150 4C153 34 148 58 150 82M150 4C156 42 238 28 250 82" /></svg>
+          <div><a href="/categories/">品類頁</a><a href="/needs/">需求頁</a><a href="/comparisons/">比較頁</a></div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="a-shell ab-more" aria-label="更多關於月奈創角">
+      {more.map((m) => (
+        <a href={m.href}><img src={`/images/home/about-${m.img}.webp`} alt="" width="700" height="700" loading="lazy" /><strong>{m.t}</strong><span>{m.d}</span></a>
+      ))}
+    </nav>
   </article>
 </Base>

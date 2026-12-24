@@ -61,8 +61,17 @@ const llmsFull = {
   },
 };
 
+// 字型套件同時附 woff2 與 woff；現在的瀏覽器都讀 woff2，woff 不打包進 dist
+const woff2Only = {
+  name: 'woff2-only', enforce: 'pre',
+  transform(code, id) {
+    if (/@fontsource.*\.css/.test(id)) return code.replace(/, url\([^)]*\.woff\) format\('woff'\)/g, '');
+  },
+};
+
 export default defineConfig({
   site: SITE,
+  vite: { plugins: [woff2Only], build: { assetsInlineLimit: (f) => (f.endsWith('.woff2') ? false : undefined) } },
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [

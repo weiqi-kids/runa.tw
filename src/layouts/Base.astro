@@ -1,4 +1,9 @@
 ---
+// 字型自架（OFL 授權，依字元分段下載）：手寫標題 霞鶩文楷 TC、內文 Noto Sans TC
+// 中文字型的 @font-face 有數百條，獨立成檔、不擋畫面：先用系統字顯示，載好再換
+import hand400 from '@fontsource/lxgw-wenkai-tc/400.css?url';
+import hand700 from '@fontsource/lxgw-wenkai-tc/700.css?url';
+import sansTc from '@fontsource-variable/noto-sans-tc/index.css?url';
 import '../styles/site.css';
 import { SITE_NAME, SITE_SHORT, TAGLINE, NAV, IS_PRODUCTION, GA_ID, GSC_TOKEN, listed } from '../lib/site';
 
@@ -74,11 +79,9 @@ const current = Astro.url.pathname;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-    
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" />
+    {[hand700, sansTc, hand400].map((href) => <link rel="stylesheet" href={href} media="print" onload="this.media='all'" />)}
+    <noscript><link rel="stylesheet" href={hand700} /><link rel="stylesheet" href={sansTc} /><link rel="stylesheet" href={hand400} /></noscript>
 
     <meta property="og:title" content={fullTitle} />
     {description && <meta property="og:description" content={description} />}
@@ -113,7 +116,8 @@ const current = Astro.url.pathname;
       <header class="a-hd">
         <div class="a-shell a-bar">
           <a class="a-logo" href="/" aria-label={SITE_NAME}><span class="a-moon" aria-hidden="true"></span>月奈<b>嚴選</b></a>
-          <nav class="a-nav" aria-label="主選單">
+          <button class="a-menu" type="button" aria-expanded="false" aria-controls="nav" hidden>選單</button>
+          <nav class="a-nav" id="nav" aria-label="主選單">
             {nav.map((n) => (
               <a href={n.href} aria-current={current.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
             ))}
@@ -152,8 +156,16 @@ const current = Astro.url.pathname;
       </div>
     </footer>
     <script>
-      // 桌機以外的窄螢幕，主選單可橫向捲動；目前項目捲到可見範圍
-      document.querySelector('.a-nav [aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+      // 窄螢幕的主選單收在「選單」按鈕裡；沒有 JS 時選單直接攤開
+      const menu = document.querySelector<HTMLButtonElement>('.a-menu');
+      const nav = document.querySelector('.a-nav');
+      if (menu && nav) {
+        const set = (open: boolean) => { menu.setAttribute('aria-expanded', String(open)); menu.textContent = open ? '關閉' : '選單'; nav.classList.toggle('is-shut', !open); };
+        menu.hidden = false;
+        set(false);
+        menu.addEventListener('click', () => set(menu.getAttribute('aria-expanded') !== 'true'));
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { set(false); menu.focus(); } });
+      }
     </script>
   </body>
 </html>
