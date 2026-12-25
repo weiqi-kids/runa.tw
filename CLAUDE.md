@@ -5,7 +5,7 @@
 ## 收手前一定要跑
 
 ```
-pnpm verify     # build → 站內連結檢查 → 測試（字級、hex、草稿收錄規則）
+pnpm verify     # build → 字型缺字檢查 → 站內連結檢查 → 測試（字級、hex、草稿收錄規則）
 ```
 
 **改功能就同步改文件**：這份 CLAUDE.md、`docs/選品SOP.md`、`docs/ichannels-api.md`，跟程式在同一個 commit 更新，不要留到之後。
@@ -67,7 +67,7 @@ pnpm verify     # build → 站內連結檢查 → 測試（字級、hex、草�
 2026-09-29 月奈選定 **A 雜誌風**：暖奶油底、莓果粉主色、奶油黃貼紙、手寫感標題（霞鶩文楷）、拍立得與貼紙拼貼。之後的頁面都沿用 `site.css` 的 `a-*` 元件，不另起風格。
 全站是手帳跨頁排版（首頁 `h-*`、關於 `ab-*`、內頁共用 `pg-*`／`answer`／`band`／`split`／`cards`）：粗黑框只用在產品照和比較那張紙，其他段落用拍立得、整段底色、點線分段，不用一格一格的圓角框；同一頁的照片不重複。內頁頁首用 `PageHead.astro`。
 首頁用的裁切圖與情境照在 `public/images/home/`，原圖對照與寬高在 `src/lib/showcase.ts` 的 `CUT`、`SIZE`（換產品圖要一起補）、主題照片在 `TOPIC_PHOTO`（新增主題要補一張）。雷射那張是 CC BY，頁面上的作者標示不能拿掉。
-字型自架：`@fontsource` 套件（霞鶩文楷 TC、Noto Sans TC，OFL），不連 Google Fonts。
+字型：手寫標題字（霞鶩文楷 TC，OFL）自架，內文用系統字（`--a-sans`），不連 Google Fonts。標題字每次建置照各頁實際用到的字現切、寫進頁面（`scripts/font-subset.mjs`，設定 `scripts/fonts.config.mjs`，母檔 `assets/fonts/`），新內容不用處理字型；切字失敗退回系統字、不擋更新，母檔沒有的字整段改用系統字。`scripts/check-fonts.mjs`（在 `pnpm verify` 裡）打開實際字型檔核對，會混字型就擋下。
 用語一律台灣用法，不用「種草」這類中國用語。
 看起來要像選品網站，不像施工中的網站：沒內容的區塊、分類、選單項目直接不顯示，不寫「整理中」「帳號待設定」「尚無外部來源」；購買連結旁也不標「聯盟連結」（月奈 2026-10-01 決定）。測試擋著。
 

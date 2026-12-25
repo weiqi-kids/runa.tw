@@ -1,9 +1,5 @@
 ---
-// 字型自架（OFL 授權，依字元分段下載）：手寫標題 霞鶩文楷 TC、內文 Noto Sans TC
-// 中文字型的 @font-face 有數百條，獨立成檔、不擋畫面：先用系統字顯示，載好再換
-import hand400 from '@fontsource/lxgw-wenkai-tc/400.css?url';
-import hand700 from '@fontsource/lxgw-wenkai-tc/700.css?url';
-import sansTc from '@fontsource-variable/noto-sans-tc/index.css?url';
+// 字型：手寫標題 霞鶩文楷 TC 自架，建置時照用到的字切好、把 @font-face 寫進頁面（scripts/font-subset.mjs）；內文用系統字
 import '../styles/site.css';
 import { SITE_NAME, SITE_SHORT, TAGLINE, NAV, IS_PRODUCTION, GA_ID, GSC_TOKEN, listed } from '../lib/site';
 
@@ -79,9 +75,6 @@ const current = Astro.url.pathname;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
-
-    {[hand700, sansTc, hand400].map((href) => <link rel="stylesheet" href={href} media="print" onload="this.media='all'" />)}
-    <noscript><link rel="stylesheet" href={hand700} /><link rel="stylesheet" href={sansTc} /><link rel="stylesheet" href={hand400} /></noscript>
 
     <meta property="og:title" content={fullTitle} />
     {description && <meta property="og:description" content={description} />}

@@ -17,7 +17,7 @@
   --a-mint: oklch(0.92 0.06 165);
   --a-line: oklch(0.88 0.02 40);
   --a-hand: "LXGW WenKai TC", "Kaiti TC", serif;
-  --a-sans: "Noto Sans TC Variable", "Noto Sans TC", -apple-system, "PingFang TC", sans-serif;
+  --a-sans: "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --a-shadow: 0 2px 0 oklch(0.24 0.03 20 / 0.9);
   --a-r: 22px;
 }

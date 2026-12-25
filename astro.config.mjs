@@ -3,6 +3,8 @@ import { execFileSync } from 'node:child_process';
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { citeIntegration } from './src/lib/cite.mjs';
+import fontSubset from './scripts/font-subset.mjs';
+import fontsConfig from './scripts/fonts.config.mjs';
 
 // 正式網域。開發期部署在 *.workers.dev，但 canonical 一開始就指向正式網域，切換時不用改頁面。
 const SITE = process.env.PUBLIC_SITE_URL ?? 'https://runa.tw';
@@ -61,17 +63,8 @@ const llmsFull = {
   },
 };
 
-// 字型套件同時附 woff2 與 woff；現在的瀏覽器都讀 woff2，woff 不打包進 dist
-const woff2Only = {
-  name: 'woff2-only', enforce: 'pre',
-  transform(code, id) {
-    if (/@fontsource.*\.css/.test(id)) return code.replace(/, url\([^)]*\.woff\) format\('woff'\)/g, '');
-  },
-};
-
 export default defineConfig({
   site: SITE,
-  vite: { plugins: [woff2Only], build: { assetsInlineLimit: (f) => (f.endsWith('.woff2') ? false : undefined) } },
   trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [
@@ -84,5 +77,6 @@ export default defineConfig({
     }),
     llmsFull,
     citeIntegration,
+    fontSubset(fontsConfig), // 放最後：前面的步驟會改頁面文字，字要收最後的版本
   ],
 });
